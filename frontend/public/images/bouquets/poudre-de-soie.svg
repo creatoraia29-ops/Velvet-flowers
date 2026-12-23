@@ -1,0 +1,50 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 800 1000" fill="none">
+  <defs>
+    <radialGradient id="bg4" cx="50%" cy="38%" r="68%">
+      <stop offset="0%" stop-color="#FFFFFF"/>
+      <stop offset="65%" stop-color="#FCF7FA"/>
+      <stop offset="100%" stop-color="#EFE4F3"/>
+    </radialGradient>
+    <filter id="sh4" x="-20%" y="-20%" width="140%" height="140%">
+      <feDropShadow dx="0" dy="18" stdDeviation="20" flood-color="#8C6B8E" flood-opacity="0.14"/>
+    </filter>
+  </defs>
+  <rect width="800" height="1000" fill="url(#bg4)"/>
+  <g filter="url(#sh4)">
+    <path d="M230 465 Q400 330 570 465 L462 828 Q400 850 338 828 Z" fill="#FFFFFF" stroke="#EFE4EE" stroke-width="2"/>
+    <!-- Delicate lavender accents -->
+    <g fill="#B39CD4">
+      <ellipse cx="272" cy="330" rx="9" ry="16" transform="rotate(-22 272 330)"/>
+      <ellipse cx="286" cy="360" rx="9" ry="15" transform="rotate(-18 286 360)" fill="#9F86C0"/>
+      <ellipse cx="528" cy="332" rx="9" ry="16" transform="rotate(22 528 332)"/>
+      <ellipse cx="514" cy="362" rx="9" ry="15" transform="rotate(18 514 362)" fill="#9F86C0"/>
+    </g>
+    <!-- Powder Peonies -->
+    <g transform="translate(400 400)">
+      <circle r="84" fill="#F8E7EF"/>
+      <circle cx="-18" cy="-12" r="58" fill="#EFC8DA"/>
+      <circle cx="20" cy="8" r="56" fill="#FCEFF5"/>
+      <circle r="38" fill="#E5B2CA"/>
+      <circle r="19" fill="#C98BA8"/>
+    </g>
+    <g transform="translate(306 472)">
+      <circle r="66" fill="#FCEFF5"/>
+      <circle r="44" fill="#EFC8DA"/>
+      <circle r="22" fill="#D69DB7"/>
+    </g>
+    <g transform="translate(494 472)">
+      <circle r="66" fill="#F5EDF9"/>
+      <circle r="44" fill="#E5D5F2"/>
+      <circle r="22" fill="#B59ED6"/>
+    </g>
+    <g transform="translate(400 518)">
+      <circle r="60" fill="#FFFFFF"/>
+      <circle r="38" fill="#F7E3EC"/>
+      <circle r="18" fill="#DFACC3"/>
+    </g>
+    <path d="M250 536 Q400 622 550 536 L456 830 Q400 850 344 830 Z" fill="#FAF8FD" opacity="0.9" stroke="#EFE4EE" stroke-width="2"/>
+    <rect x="348" y="676" width="104" height="22" rx="11" fill="#C9A8D4"/>
+    <path d="M388 696 Q365 765 350 822" stroke="#C9A8D4" stroke-width="10" stroke-linecap="round"/>
+    <path d="M412 696 Q435 765 450 826" stroke="#9F86C0" stroke-width="10" stroke-linecap="round"/>
+  </g>
+</svg>

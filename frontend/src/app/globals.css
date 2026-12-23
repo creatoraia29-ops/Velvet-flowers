@@ -1,0 +1,128 @@
+@tailwind base;
+@tailwind components;
+@tailwind utilities;
+
+/* ================================================================
+   VELVET DESIGN SYSTEM — NOCTURNE DARK (Default) & ALABASTER LIGHT
+   ================================================================ */
+:root,
+[data-theme='dark'] {
+  /* Deep obsidian-plum luxury palette */
+  --v-surface-rgb: 21 17 31;       /* #15111F — main dark surface */
+  --v-bg-alt-rgb: 29 24 43;        /* #1D182B — alternating section / card inset */
+  --v-mist-rgb: 46 38 69;          /* #2E2645 — soft velvet highlight */
+  --v-lavender-rgb: 196 173 235;   /* #C4ADEB — luminous soft lavender accent */
+  --v-plum-rgb: 138 112 194;       /* #8A70C2 — refined royal velvet CTA & price */
+  --v-plum-dark-rgb: 114 88 171;   /* #7258AB — CTA hover */
+  --v-ink-rgb: 245 241 251;        /* #F5F1FB — crisp pearl-lilac primary ink */
+  --v-muted-rgb: 165 156 184;      /* #A59CB8 — refined silver-lavender secondary */
+  --v-border-rgb: 49 41 72;        /* #312948 — subtle hairline border */
+
+  --v-panel-bg: rgba(25, 20, 38, 0.84);
+  --v-card-bg: #1b1629;
+  --v-shadow: 0 22px 54px -20px rgba(4, 2, 10, 0.65);
+  --v-shadow-lg: 0 32px 72px -22px rgba(4, 2, 10, 0.8);
+  --v-shadow-glass: 0 12px 34px -14px rgba(4, 2, 10, 0.55);
+}
+
+[data-theme='light'] {
+  /* Refined pearl-lavender quiet-luxury palette */
+  --v-surface-rgb: 255 255 255;    /* #FFFFFF */
+  --v-bg-alt-rgb: 245 242 250;     /* #F5F2FA — slightly richer warm lavender-pearl */
+  --v-mist-rgb: 230 224 248;       /* #E6E0F8 */
+  --v-lavender-rgb: 151 124 189;   /* #977CBD */
+  --v-plum-rgb: 94 84 142;         /* #5E548E */
+  --v-plum-dark-rgb: 74 63 115;    /* #4A3F73 */
+  --v-ink-rgb: 41 35 58;           /* #29233A */
+  --v-muted-rgb: 108 103 122;      /* #6C677A */
+  --v-border-rgb: 229 222 240;     /* #E5DEF0 */
+
+  --v-panel-bg: rgba(255, 255, 255, 0.84);
+  --v-card-bg: #ffffff;
+  --v-shadow: 0 20px 50px -20px rgba(94, 84, 142, 0.14);
+  --v-shadow-lg: 0 28px 64px -22px rgba(94, 84, 142, 0.19);
+  --v-shadow-glass: 0 10px 30px -15px rgba(94, 84, 142, 0.1);
+}
+
+html {
+  scroll-behavior: smooth;
+  background-color: rgb(var(--v-surface-rgb));
+  color: rgb(var(--v-ink-rgb));
+  transition: background-color 0.25s ease, color 0.25s ease;
+}
+
+body {
+  background-color: rgb(var(--v-surface-rgb));
+  color: rgb(var(--v-ink-rgb));
+  font-size: 15px;
+  line-height: 1.6;
+  overflow-x: hidden;
+  -webkit-font-smoothing: antialiased;
+  -moz-osx-font-smoothing: grayscale;
+}
+
+/* Make sure hardcoded bg-white inside dark theme adapts seamlessly to velvet surface */
+[data-theme='dark'] .bg-white {
+  background-color: rgb(var(--v-surface-rgb));
+}
+[data-theme='dark'] .bg-white\/95 {
+  background-color: rgba(21, 17, 31, 0.95);
+}
+[data-theme='dark'] .bg-white\/90 {
+  background-color: rgba(27, 22, 41, 0.9);
+}
+[data-theme='dark'] .bg-white\/85 {
+  background-color: rgba(25, 20, 38, 0.85);
+}
+[data-theme='dark'] .bg-white\/80 {
+  background-color: rgba(21, 17, 31, 0.82);
+}
+[data-theme='dark'] .hover\:bg-white:hover {
+  background-color: rgb(var(--v-mist-rgb));
+}
+
+.velvet-container {
+  @apply max-w-7xl mx-auto px-6 md:px-10 lg:px-12;
+}
+
+.glass-panel {
+  background: var(--v-panel-bg);
+  backdrop-filter: blur(18px);
+  -webkit-backdrop-filter: blur(18px);
+  border: 1px solid rgb(var(--v-border-rgb));
+  box-shadow: var(--v-shadow-glass);
+}
+
+.glass-card {
+  background: var(--v-card-bg);
+  border: 1px solid rgb(var(--v-border-rgb));
+  box-shadow: var(--v-shadow);
+}
+
+/* Native select options readable in dark mode */
+select option {
+  background-color: rgb(var(--v-surface-rgb));
+  color: rgb(var(--v-ink-rgb));
+}
+
+/* Refined quiet scrollbar */
+::-webkit-scrollbar {
+  width: 7px;
+  height: 7px;
+}
+::-webkit-scrollbar-track {
+  background: rgb(var(--v-bg-alt-rgb));
+}
+::-webkit-scrollbar-thumb {
+  background: rgb(var(--v-border-rgb));
+  border-radius: 999px;
+}
+::-webkit-scrollbar-thumb:hover {
+  background: rgb(var(--v-lavender-rgb));
+}
+
+@media (prefers-reduced-motion: reduce) {
+  html {
+    scroll-behavior: auto;
+  }
+}

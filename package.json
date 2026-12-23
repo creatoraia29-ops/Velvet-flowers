@@ -1,0 +1,38 @@
+{
+  "name": "velvet-floral-boutique",
+  "version": "1.0.0",
+  "private": true,
+  "description": "Velvet — Премиальный цветочный бутик с 3D-сценой, мультиагентным AI-флористом, MCP и Stripe",
+  "workspaces": [
+    "mcp-server",
+    "backend"
+  ],
+  "scripts": {
+    "db:generate": "prisma generate",
+    "db:push": "prisma db push",
+    "db:seed": "tsx prisma/seed.ts",
+    "db:setup": "prisma generate && prisma db push && tsx prisma/seed.ts",
+    "build:mcp": "npm --workspace=mcp-server run build",
+    "build:backend": "npm --workspace=backend run build",
+    "build:frontend": "npm --prefix frontend run build",
+    "build": "npm run db:generate && npm run build:mcp && npm run build:backend && npm run build:frontend",
+    "dev:backend": "npm --workspace=backend run dev",
+    "dev:frontend": "npm --prefix frontend run dev",
+    "dev": "concurrently -n \"API,WEB\" -c \"magenta,cyan\" \"npm run dev:backend\" \"npm run dev:frontend\"",
+    "mcp:demo": "tsx mcp-server/src/demo.ts"
+  },
+  "dependencies": {
+    "@prisma/client": "^6.6.0",
+    "bcryptjs": "^2.4.3",
+    "dotenv": "^16.4.7",
+    "zod": "^3.24.2"
+  },
+  "devDependencies": {
+    "@types/bcryptjs": "^2.4.6",
+    "@types/node": "^22.13.0",
+    "concurrently": "^9.1.2",
+    "prisma": "^6.6.0",
+    "tsx": "^4.19.3",
+    "typescript": "^5.8.2"
+  }
+}

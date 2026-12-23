@@ -1,0 +1,85 @@
+generator client {
+  provider = "prisma-client-js"
+}
+
+datasource db {
+  provider = "postgresql"
+  url      = env("DATABASE_URL")
+}
+
+model User {
+  id           String   @id @default(cuid())
+  email        String   @unique
+  name         String
+  passwordHash String
+  role         String   @default("ADMIN")
+  createdAt    DateTime @default(now())
+}
+
+model Bouquet {
+  id          String      @id @default(cuid())
+  slug        String      @unique
+  name        String
+  subtitle    String
+  description String
+  composition String
+  price       Int
+  color       String
+  occasion    String
+  imageUrl    String
+  stock       Int         @default(12)
+  featured    Boolean     @default(false)
+  archived    Boolean     @default(false)
+  createdAt   DateTime    @default(now())
+  updatedAt   DateTime    @updatedAt
+  orderItems  OrderItem[]
+}
+
+model Order {
+  id                    String      @id @default(cuid())
+  orderNumber           String      @unique
+  status                String      @default("NEW")
+  customerName          String
+  customerEmail         String
+  customerPhone         String
+  deliveryMethod        String      @default("COURIER")
+  deliveryAddress       String?
+  deliveryDate          String
+  deliveryTime          String
+  cardMessage           String?
+  subtotal              Int
+  deliveryFee           Int
+  totalAmount           Int
+  stripeSessionId       String?     @unique
+  stripePaymentIntentId String?
+  source                String      @default("STOREFRONT")
+  createdAt             DateTime    @default(now())
+  updatedAt             DateTime    @updatedAt
+  items                 OrderItem[]
+}
+
+model OrderItem {
+  id           String   @id @default(cuid())
+  orderId      String
+  order        Order    @relation(fields: [orderId], references: [id], onDelete: Cascade)
+  bouquetId    String?
+  bouquet      Bouquet? @relation(fields: [bouquetId], references: [id], onDelete: SetNull)
+  customConfig String?
+  title        String
+  size         String   @default("M")
+  unitPrice    Int
+  quantity     Int      @default(1)
+}
+
+model AgentLog {
+  id         String   @id @default(cuid())
+  sessionId  String
+  agentName  String
+  action     String
+  mcpTool    String?
+  toolInput  String?
+  toolOutput String?
+  status     String   @default("SUCCESS")
+  durationMs Int      @default(0)
+  createdAt  DateTime @default(now())
+}

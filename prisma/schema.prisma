@@ -1,0 +1,85 @@
+generator client {
+  provider = "prisma-client-js"
+}
+
+datasource db {
+  provider = "postgresql"
+  url      = env("DATABASE_URL")
+}
+
+model User {
+  id           String   @id @default(cuid())
+  email        String   @unique
+  name         String
+  passwordHash String
+  role         String   @default("ADMIN") // ADMIN | STAFF
+  createdAt    DateTime @default(now())
+}
+
+model Bouquet {
+  id          String      @id @default(cuid())
+  slug        String      @unique
+  name        String
+  subtitle    String
+  description String
+  composition String      // JSON string array of flower stems
+  price       Int         // Base price in RUB (for size M; S = 0.8x, L = 1.35x)
+  color       String      // lavender | white | powder | lilac
+  occasion    String      // romance | birthday | wedding | gratitude | sympathy
+  imageUrl    String
+  stock       Int         @default(12)
+  featured    Boolean     @default(false)
+  archived    Boolean     @default(false)
+  createdAt   DateTime    @default(now())
+  updatedAt   DateTime    @updatedAt
+  orderItems  OrderItem[]
+}
+
+model Order {
+  id                    String      @id @default(cuid())
+  orderNumber           String      @unique // e.g. VLV-2026-1042
+  status                String      @default("NEW") // DRAFT | NEW | PAID | ASSEMBLING | DELIVERING | COMPLETED | CANCELLED
+  customerName          String
+  customerEmail         String
+  customerPhone         String
+  deliveryMethod        String      @default("COURIER") // COURIER | EXPRESS | PICKUP
+  deliveryAddress       String?
+  deliveryDate          String
+  deliveryTime          String
+  cardMessage           String?
+  subtotal              Int         // Calculated on backend in RUB
+  deliveryFee           Int         // Calculated on backend in RUB
+  totalAmount           Int         // Calculated on backend in RUB
+  stripeSessionId       String?     @unique
+  stripePaymentIntentId String?
+  source                String      @default("STOREFRONT") // STOREFRONT | AI_AGENT | BUILDER
+  createdAt             DateTime    @default(now())
+  updatedAt             DateTime    @updatedAt
+  items                 OrderItem[]
+}
+
+model OrderItem {
+  id           String   @id @default(cuid())
+  orderId      String
+  order        Order    @relation(fields: [orderId], references: [id], onDelete: Cascade)
+  bouquetId    String?
+  bouquet      Bouquet? @relation(fields: [bouquetId], references: [id], onDelete: SetNull)
+  customConfig String?  // JSON for 3D constructor bouquets
+  title        String
+  size         String   @default("M") // S | M | L
+  unitPrice    Int      // Verified on backend
+  quantity     Int      @default(1)
+}
+
+model AgentLog {
+  id         String   @id @default(cuid())
+  sessionId  String
+  agentName  String   // ORCHESTRATOR | FLORIST | LOGISTICS
+  action     String   // Human-readable step description
+  mcpTool    String?  // search_bouquets | check_inventory | create_draft_order | get_order_status
+  toolInput  String?  // JSON string
+  toolOutput String?  // JSON string
+  status     String   @default("SUCCESS") // SUCCESS | ERROR
+  durationMs Int      @default(0)
+  createdAt  DateTime @default(now())
+}

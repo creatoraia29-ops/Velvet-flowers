@@ -1,0 +1,90 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 800 1000" fill="none">
+  <defs>
+    <radialGradient id="bg" cx="50%" cy="38%" r="68%">
+      <stop offset="0%" stop-color="#FFFFFF"/>
+      <stop offset="65%" stop-color="#FAF8FD"/>
+      <stop offset="100%" stop-color="#ECE6F9"/>
+    </radialGradient>
+    <radialGradient id="glow" cx="50%" cy="42%" r="36%">
+      <stop offset="0%" stop-color="#E6E0F8" stop-opacity="0.75"/>
+      <stop offset="100%" stop-color="#E6E0F8" stop-opacity="0"/>
+    </radialGradient>
+    <linearGradient id="paper" x1="0" y1="0" x2="1" y2="1">
+      <stop offset="0%" stop-color="#FFFFFF" stop-opacity="0.95"/>
+      <stop offset="100%" stop-color="#E9E2F6" stop-opacity="0.78"/>
+    </linearGradient>
+    <linearGradient id="ribbon" x1="0" y1="0" x2="1" y2="0">
+      <stop offset="0%" stop-color="#5E548E"/>
+      <stop offset="50%" stop-color="#8C73B3"/>
+      <stop offset="100%" stop-color="#4A3F73"/>
+    </linearGradient>
+    <filter id="softShadow" x="-20%" y="-20%" width="140%" height="140%">
+      <feDropShadow dx="0" dy="18" stdDeviation="20" flood-color="#5E548E" flood-opacity="0.14"/>
+    </filter>
+  </defs>
+  <rect width="800" height="1000" fill="url(#bg)"/>
+  <circle cx="400" cy="410" r="310" fill="url(#glow)"/>
+  <g filter="url(#softShadow)">
+    <!-- Back tracing paper collar -->
+    <path d="M225 460 Q400 320 575 460 L465 820 Q400 845 335 820 Z" fill="url(#paper)" stroke="#EAE4F2" stroke-width="2"/>
+    <!-- Stems -->
+    <g stroke="#7A9182" stroke-width="5" stroke-linecap="round" opacity="0.8">
+      <path d="M400 420 L400 840"/>
+      <path d="M335 450 L385 830"/>
+      <path d="M465 450 L415 830"/>
+      <path d="M280 390 L375 780"/>
+      <path d="M520 390 L425 780"/>
+    </g>
+    <!-- French Lavender Sprigs -->
+    <g fill="#9F86C0">
+      <ellipse cx="268" cy="310" rx="10" ry="18" transform="rotate(-24 268 310)"/>
+      <ellipse cx="282" cy="342" rx="11" ry="18" transform="rotate(-20 282 342)" fill="#7F66A6"/>
+      <ellipse cx="294" cy="374" rx="10" ry="16" transform="rotate(-16 294 374)"/>
+      <ellipse cx="532" cy="306" rx="10" ry="18" transform="rotate(24 532 306)"/>
+      <ellipse cx="518" cy="338" rx="11" ry="18" transform="rotate(20 518 338)" fill="#7F66A6"/>
+      <ellipse cx="505" cy="370" rx="10" ry="16" transform="rotate(16 505 370)"/>
+      <ellipse cx="385" cy="255" rx="9" ry="16"/>
+      <ellipse cx="415" cy="268" rx="9" ry="16" fill="#7F66A6"/>
+    </g>
+    <!-- Eucalyptus leaves -->
+    <g fill="#A8BBA9" opacity="0.85">
+      <ellipse cx="275" cy="455" rx="34" ry="18" transform="rotate(-32 275 455)"/>
+      <ellipse cx="525" cy="458" rx="34" ry="18" transform="rotate(32 525 458)"/>
+      <ellipse cx="315" cy="380" rx="26" ry="15" transform="rotate(-40 315 380)"/>
+      <ellipse cx="485" cy="385" rx="26" ry="15" transform="rotate(40 485 385)"/>
+    </g>
+    <!-- Garden Roses Ohara -->
+    <g transform="translate(400 410)">
+      <circle r="78" fill="#EAE2F8"/>
+      <circle cx="-18" cy="-12" r="56" fill="#D5C6EE"/>
+      <circle cx="20" cy="8" r="54" fill="#FAF8FD"/>
+      <circle r="38" fill="#B59ED6"/>
+      <circle r="21" fill="#8C73B3"/>
+      <path d="M-14 -4 Q0 -22 16 -4 Q4 16 -14 -4" fill="#5E548E" opacity="0.7"/>
+    </g>
+    <g transform="translate(310 470)">
+      <circle r="64" fill="#FFFFFF"/>
+      <circle cx="-12" cy="-8" r="46" fill="#F2ECFA"/>
+      <circle r="30" fill="#D8CAEF"/>
+      <circle r="15" fill="#9F86C0"/>
+    </g>
+    <g transform="translate(492 470)">
+      <circle r="64" fill="#F5F0FC"/>
+      <circle cx="12" cy="-8" r="44" fill="#E3D7F5"/>
+      <circle r="28" fill="#B39CD4"/>
+      <circle r="14" fill="#745E9B"/>
+    </g>
+    <g transform="translate(400 520)">
+      <circle r="58" fill="#FFFFFF"/>
+      <circle r="38" fill="#EFE9FA"/>
+      <circle r="20" fill="#C7B6E3"/>
+    </g>
+    <!-- Front translucent wrap -->
+    <path d="M248 530 Q400 620 552 530 L458 830 Q400 852 342 830 Z" fill="url(#paper)" opacity="0.88" stroke="#EAE4F2" stroke-width="2"/>
+    <!-- Silk ribbon & bow -->
+    <rect x="348" y="672" width="104" height="24" rx="12" fill="url(#ribbon)"/>
+    <path d="M400 688 C355 660 325 715 362 722 C382 726 394 704 400 694 C406 704 418 726 438 722 C475 715 445 660 400 688 Z" fill="#5E548E"/>
+    <path d="M388 696 Q362 765 344 824" stroke="#5E548E" stroke-width="11" stroke-linecap="round"/>
+    <path d="M412 696 Q438 768 452 832" stroke="#7D67A3" stroke-width="11" stroke-linecap="round"/>
+  </g>
+</svg>
