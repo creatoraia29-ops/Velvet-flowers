@@ -8,6 +8,12 @@
     "build": "prisma generate && next build",
     "start": "next start -p 3000"
   },
+  "allowScripts": {
+    "@prisma/client": true,
+    "@prisma/engines": true,
+    "prisma": true,
+    "esbuild": true
+  },
   "dependencies": {
     "@modelcontextprotocol/sdk": "^1.11.0",
     "@prisma/client": "^6.6.0",
