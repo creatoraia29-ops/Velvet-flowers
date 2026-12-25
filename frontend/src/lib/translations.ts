@@ -23,7 +23,7 @@ export const TRANSLATIONS: Record<Lang, Record<string, string>> = {
     heroStat2Value: '90 мин',
     heroStat2Label: 'Экспресс-доставка',
     heroStat3Label: 'Персональный подбор',
-    hero3dHint: 'Авторский букет недели • Velvet Atelier',
+    hero3dHint: 'Ручная сборка в ателье • Velvet',
 
     // Catalog
     catalogEyebrow: 'Сезонная коллекция',
@@ -147,7 +147,7 @@ export const TRANSLATIONS: Record<Lang, Record<string, string>> = {
     heroStat2Value: '90 daq',
     heroStat2Label: 'Ekspress yetkazish',
     heroStat3Label: 'Individual tanlov',
-    hero3dHint: 'Haftaning mualliflik guldastasi • Velvet Atelier',
+    hero3dHint: 'Atelyeda qo‘lda yig‘iladi • Velvet',
 
     // Catalog
     catalogEyebrow: 'Mavsumiy kolleksiya',

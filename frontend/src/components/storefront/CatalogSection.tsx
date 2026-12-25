@@ -93,10 +93,13 @@ export function CatalogSection() {
           className="flex flex-col md:flex-row md:items-end justify-between gap-6 mb-10"
         >
           <div>
-            <p className="text-[11px] uppercase tracking-[0.28em] text-velvet-lavender font-medium mb-2.5">
-              {t('catalogEyebrow')}
-            </p>
-            <h2 className="font-serif text-4xl sm:text-5xl tracking-tight leading-[1.1] text-velvet-ink">
+            <div className="inline-flex items-center gap-3 mb-3">
+              <span className="h-[1px] w-6 bg-velvet-lavender/80" />
+              <p className="text-[11px] uppercase tracking-[0.26em] text-velvet-lavender font-semibold">
+                {t('catalogEyebrow')}
+              </p>
+            </div>
+            <h2 className="font-serif text-4xl sm:text-5xl font-medium tracking-[-0.015em] leading-[1.08] text-velvet-ink">
               {t('catalogTitle')}
             </h2>
           </div>

@@ -35,13 +35,16 @@ export default function HomePage() {
               className="grid grid-cols-1 lg:grid-cols-12 gap-10 lg:gap-12 items-start"
             >
               <div className="lg:col-span-4">
-                <p className="text-[11px] uppercase tracking-[0.28em] text-velvet-lavender font-medium mb-3">
-                  {t('atelierEyebrow')}
-                </p>
-                <h2 className="font-serif text-4xl sm:text-5xl tracking-tight leading-[1.1] text-velvet-ink">
+                <div className="inline-flex items-center gap-3 mb-3">
+                  <span className="h-[1px] w-6 bg-velvet-lavender/80" />
+                  <p className="text-[11px] uppercase tracking-[0.26em] text-velvet-lavender font-semibold">
+                    {t('atelierEyebrow')}
+                  </p>
+                </div>
+                <h2 className="font-serif text-4xl sm:text-5xl font-medium tracking-[-0.015em] leading-[1.08] text-velvet-ink">
                   {t('atelierTitle')}
                 </h2>
-                <p className="text-[15px] text-velvet-muted mt-4 leading-relaxed max-w-md">
+                <p className="text-[15px] text-velvet-muted mt-5 leading-[1.72] max-w-[40ch]">
                   {t('atelierDesc')}
                 </p>
               </div>

@@ -64,10 +64,24 @@ body {
   background-attachment: fixed;
   color: rgb(var(--v-ink-rgb));
   font-size: 15px;
-  line-height: 1.6;
+  line-height: 1.68;
+  letter-spacing: 0.004em;
   overflow-x: hidden;
   -webkit-font-smoothing: antialiased;
   -moz-osx-font-smoothing: grayscale;
+  text-rendering: optimizeLegibility;
+}
+
+h1,
+h2,
+h3,
+h4 {
+  text-wrap: balance;
+  font-feature-settings: 'liga' 1, 'kern' 1;
+}
+
+p {
+  text-wrap: pretty;
 }
 
 .velvet-rose-text {

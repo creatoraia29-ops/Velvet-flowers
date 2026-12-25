@@ -186,13 +186,17 @@ export function BuilderSection() {
           transition={{ duration: 0.6 }}
           className="text-center max-w-2xl mx-auto mb-12"
         >
-          <p className="text-[11px] uppercase tracking-[0.28em] text-velvet-lavender font-semibold mb-2.5">
-            {t('builderEyebrow')}
-          </p>
-          <h2 className="font-serif text-4xl sm:text-5xl tracking-tight leading-[1.1] text-velvet-ink">
+          <div className="inline-flex items-center justify-center gap-3 mb-3">
+            <span className="h-[1px] w-6 bg-velvet-lavender/80" />
+            <p className="text-[11px] uppercase tracking-[0.26em] text-velvet-lavender font-semibold">
+              {t('builderEyebrow')}
+            </p>
+            <span className="h-[1px] w-6 bg-velvet-lavender/80" />
+          </div>
+          <h2 className="font-serif text-4xl sm:text-5xl font-medium tracking-[-0.015em] leading-[1.08] text-velvet-ink">
             {t('builderTitle')}
           </h2>
-          <p className="text-[15px] md:text-[16px] text-velvet-muted leading-relaxed mt-4">
+          <p className="text-[15px] md:text-[16px] text-velvet-muted leading-[1.7] max-w-[54ch] mx-auto mt-4">
             {t('builderSubtitle')}
           </p>
         </motion.div>
@@ -222,15 +226,15 @@ export function BuilderSection() {
               />
               <div className="pointer-events-none absolute inset-0 bg-gradient-to-t from-black/65 via-black/15 to-transparent" />
 
-              {/* Top bar: Live caption & stem count */}
+              {/* Top bar: High-contrast dark-glass pills readable over any photo */}
               <div className="absolute top-4 left-4 right-4 flex items-center justify-between gap-2">
-                <span className="inline-flex items-center gap-1.5 rounded-full bg-white/92 backdrop-blur-md px-3.5 py-1.5 text-[11px] text-velvet-ink border border-velvet-border font-medium">
-                  <Flower2 className="w-3.5 h-3.5 text-velvet-lavender shrink-0" />
+                <span className="inline-flex items-center gap-1.5 rounded-full bg-[#171210]/82 backdrop-blur-md px-3.5 py-1.5 text-[11px] text-[#F7F1EE] border border-white/15 font-medium">
+                  <Flower2 className="w-3.5 h-3.5 text-[#9ABA7E] shrink-0" />
                   <span className="truncate max-w-[230px] sm:max-w-xs">
                     {lang === 'uz' ? preview.captionUz : preview.captionRu}
                   </span>
                 </span>
-                <span className="tabular-nums rounded-full bg-white/92 backdrop-blur-md px-3 py-1.5 text-[11px] font-medium text-velvet-lavender border border-velvet-border shrink-0">
+                <span className="tabular-nums rounded-full bg-[#171210]/82 backdrop-blur-md px-3 py-1.5 text-[11px] font-medium text-[#9ABA7E] border border-white/15 shrink-0">
                   {totalStems > 0 ? `${t('stemsInBouquet')} ${totalStems}` : t('emptyBase')}
                 </span>
               </div>

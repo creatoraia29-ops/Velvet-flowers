@@ -15,11 +15,12 @@ export function Header() {
       <div className="max-w-7xl mx-auto px-6 md:px-10 lg:px-12 h-[72px] flex items-center justify-between gap-4">
         {/* Left: Brand */}
         <div className="flex items-center shrink-0">
-          <Link href="/" className="inline-flex items-baseline gap-2.5 group whitespace-nowrap">
-            <span className="font-serif text-[28px] font-medium tracking-tight text-velvet-ink group-hover:text-velvet-lavender transition-colors leading-none">
+          <Link href="/" className="inline-flex items-center gap-3 group whitespace-nowrap">
+            <span className="font-serif text-[30px] font-medium tracking-[0.06em] text-velvet-ink group-hover:text-velvet-lavender transition-colors leading-none">
               Velvet
             </span>
-            <span className="hidden xl:inline text-[10px] uppercase tracking-[0.28em] text-velvet-muted">
+            <span className="hidden xl:inline-block h-3.5 w-[1px] bg-velvet-border" />
+            <span className="hidden xl:inline text-[10px] uppercase tracking-[0.3em] text-velvet-muted">
               Maison de Fleurs
             </span>
           </Link>
