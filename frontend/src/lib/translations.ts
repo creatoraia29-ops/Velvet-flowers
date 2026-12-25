@@ -4,7 +4,7 @@ export const TRANSLATIONS: Record<Lang, Record<string, string>> = {
   ru: {
     // Header
     navCollection: 'Коллекция',
-    navBuilder: '3D-конструктор',
+    navBuilder: 'Конструктор',
     navAtelier: 'Ателье',
     aiFlorist: 'AI-флорист',
     cart: 'Корзина',
@@ -14,7 +14,7 @@ export const TRANSLATIONS: Record<Lang, Record<string, string>> = {
     // Hero
     heroBadge: 'Высокая флористика в Ташкенте • Доставка за 90 минут',
     heroTitle1: 'Искусство цветов',
-    heroTitle2: 'в лавандовом шёлке',
+    heroTitle2: 'в нежном шёлке и розе',
     heroSubtitle:
       'Авторские букеты из французской лаванды, садовых роз и молочных пионов. Персональный подбор через AI-флориста и бережная доставка в аквабоксе.',
     heroCtaCatalog: 'Выбрать букет',
@@ -23,7 +23,7 @@ export const TRANSLATIONS: Record<Lang, Record<string, string>> = {
     heroStat2Value: '90 мин',
     heroStat2Label: 'Экспресс-доставка',
     heroStat3Label: 'Персональный подбор',
-    hero3dHint: '3D-композиция • скролл и параллакс',
+    hero3dHint: 'Авторский букет недели • Velvet Atelier',
 
     // Catalog
     catalogEyebrow: 'Сезонная коллекция',
@@ -47,11 +47,11 @@ export const TRANSLATIONS: Record<Lang, Record<string, string>> = {
     inStockShort: 'шт.',
 
     // Builder
-    builderEyebrow: 'Интерактивное 3D-ателье',
+    builderEyebrow: 'Авторское флористическое ателье',
     builderTitle: 'Собери свой Velvet',
     builderSubtitle:
-      'Соберите букет с нуля поштучно, миксуйте любимые цветы, добавляйте зелень, гипсофилу и аксессуары — 3D-букет и стоимость обновляются мгновенно.',
-    rotateHint: 'Вращайте букет мышью',
+      'Соберите букет с нуля поштучно, миксуйте любимые цветы, добавляйте зелень, гипсофилу и аксессуары — превью композиции и стоимость обновляются мгновенно.',
+    rotateHint: 'Живое превью композиции',
     stemsInBouquet: 'Цветов в букете:',
     emptyBase: 'Пустая основа — добавьте цветы',
     emptyPrompt: 'Нажмите «+» справа, чтобы начать собирать букет с нуля',
@@ -128,7 +128,7 @@ export const TRANSLATIONS: Record<Lang, Record<string, string>> = {
   uz: {
     // Header
     navCollection: 'Kolleksiya',
-    navBuilder: '3D-konstruktor',
+    navBuilder: 'Konstruktor',
     navAtelier: 'Atelye',
     aiFlorist: 'AI-florist',
     cart: 'Savat',
@@ -138,7 +138,7 @@ export const TRANSLATIONS: Record<Lang, Record<string, string>> = {
     // Hero
     heroBadge: 'Toshkentda yuqori floristika • 90 daqiqada yetkazish',
     heroTitle1: 'Gullar san’ati',
-    heroTitle2: 'lavanda ipaklarida',
+    heroTitle2: 'nafis ipak va pushti rangda',
     heroSubtitle:
       'Fransuz lavandasi, bog‘ atirgullari va oq pionlardan mualliflik guldastalari. AI-florist yordamida tanlov va akvaboksda ehtiyotkor yetkazib berish.',
     heroCtaCatalog: 'Guldasta tanlash',
@@ -147,7 +147,7 @@ export const TRANSLATIONS: Record<Lang, Record<string, string>> = {
     heroStat2Value: '90 daq',
     heroStat2Label: 'Ekspress yetkazish',
     heroStat3Label: 'Individual tanlov',
-    hero3dHint: '3D-kompozitsiya • skroll va parallaks',
+    hero3dHint: 'Haftaning mualliflik guldastasi • Velvet Atelier',
 
     // Catalog
     catalogEyebrow: 'Mavsumiy kolleksiya',
@@ -171,11 +171,11 @@ export const TRANSLATIONS: Record<Lang, Record<string, string>> = {
     inStockShort: 'dona',
 
     // Builder
-    builderEyebrow: 'Interaktiv 3D-atelye',
+    builderEyebrow: 'Mualliflik floristika atelyesi',
     builderTitle: 'O‘z Velvet’ingizni yig‘ing',
     builderSubtitle:
-      'Guldastani noldan donalab yig‘ing, sevimli gullarni aralashtiring, ko‘kat, gipsofila va aksessuarlar qo‘shing — 3D-ko‘rinish va narx darhol yangilanadi.',
-    rotateHint: 'Guldastani sichqoncha bilan aylantiring',
+      'Guldastani noldan donalab yig‘ing, sevimli gullarni aralashtiring, ko‘kat, gipsofila va aksessuarlar qo‘shing — ko‘rinish va narx darhol yangilanadi.',
+    rotateHint: 'Kompozitsiya jonli ko‘rinishi',
     stemsInBouquet: 'Guldastadagi gullar:',
     emptyBase: 'Bo‘sh asos — gullar qo‘shing',
     emptyPrompt: 'Noldan guldasta yig‘ish uchun o‘ng tomondagi «+» tugmasini bosing',

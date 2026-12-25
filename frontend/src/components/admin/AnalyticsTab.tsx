@@ -112,8 +112,9 @@ export function AnalyticsTab({ data }: { data: AnalyticsData | null }) {
               <AreaChart data={data.revenueSeries}>
                 <defs>
                   <linearGradient id="velvetRev" x1="0" y1="0" x2="0" y2="1">
-                    <stop offset="5%" stopColor="#9F86C0" stopOpacity={0.45} />
-                    <stop offset="95%" stopColor="#9F86C0" stopOpacity={0.02} />
+                    <stop offset="5%" stopColor="#D4899F" stopOpacity={0.48} />
+                    <stop offset="55%" stopColor="#9E7660" stopOpacity={0.22} />
+                    <stop offset="95%" stopColor="#A8D682" stopOpacity={0.04} />
                   </linearGradient>
                 </defs>
                 <CartesianGrid strokeDasharray="3 3" stroke="#EAE4F2" />
@@ -131,7 +132,7 @@ export function AnalyticsTab({ data }: { data: AnalyticsData | null }) {
                   type="monotone"
                   dataKey="revenue"
                   name="Выручка (сум)"
-                  stroke="#5E548E"
+                  stroke="#D4899F"
                   strokeWidth={2.5}
                   fill="url(#velvetRev)"
                 />
@@ -157,7 +158,7 @@ export function AnalyticsTab({ data }: { data: AnalyticsData | null }) {
                     fontSize: 12,
                   }}
                 />
-                <Bar dataKey="count" name="Заказов" fill="#9F86C0" radius={[10, 10, 0, 0]} />
+                <Bar dataKey="count" name="Заказов" fill="#9ED177" radius={[10, 10, 0, 0]} />
               </BarChart>
             </ResponsiveContainer>
           </div>

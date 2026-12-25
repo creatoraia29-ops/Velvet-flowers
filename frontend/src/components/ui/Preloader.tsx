@@ -30,9 +30,9 @@ export function Preloader() {
             <svg width="260" height="84" viewBox="0 0 260 84" className="overflow-visible">
               <defs>
                 <linearGradient id="velvetStroke" x1="0%" y1="0%" x2="100%" y2="0%">
-                  <stop offset="0%" stopColor="#9F86C0" />
-                  <stop offset="50%" stopColor="#5E548E" />
-                  <stop offset="100%" stopColor="#9F86C0" />
+                  <stop offset="0%" stopColor="#9ED177" />
+                  <stop offset="50%" stopColor="#E094AC" />
+                  <stop offset="100%" stopColor="#9E7660" />
                 </linearGradient>
               </defs>
               <motion.text

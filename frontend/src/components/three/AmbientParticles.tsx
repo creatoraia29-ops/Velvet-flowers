@@ -31,7 +31,7 @@ export function AmbientParticles() {
     let height = (canvas.height = window.innerHeight);
 
     const mouse = { x: -9999, y: -9999 };
-    const palette = ['rgba(159,134,192,', 'rgba(230,224,248,', 'rgba(94,84,142,', 'rgba(220,205,245,'];
+    const palette = ['rgba(168,214,130,', 'rgba(232,158,182,', 'rgba(158,118,96,', 'rgba(244,205,216,'];
 
     const particles: Particle[] = Array.from({ length: 28 }, () => ({
       x: Math.random() * width,

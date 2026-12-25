@@ -1,52 +1,43 @@
 'use client';
 
-import React, { useState } from 'react';
-import dynamic from 'next/dynamic';
-import { motion } from 'framer-motion';
-import { ShoppingBag, Sparkles, Rotate3D, Plus, Minus, RotateCcw, Check } from 'lucide-react';
-import { formatRub, type BouquetExtraKey, type CustomBouquetConfig } from '@/lib/types';
+import React, { useMemo, useState } from 'react';
+import { AnimatePresence, motion } from 'framer-motion';
+import { ShoppingBag, Sparkles, Plus, Minus, RotateCcw, Check, Flower2 } from 'lucide-react';
+import { type BouquetExtraKey, type CustomBouquetConfig } from '@/lib/types';
 import { useCart } from '@/context/CartContext';
 import { useToast } from '@/context/ToastContext';
 import { usePreferences } from '@/context/PreferencesContext';
 import { MagneticButton } from '@/components/ui/MagneticButton';
-
-const BouquetBuilder3D = dynamic(
-  () => import('@/components/three/BouquetBuilder3D').then((m) => m.BouquetBuilder3D),
-  {
-    ssr: false,
-    loading: () => <div className="w-full h-full rounded-3xl bg-velvet-milk animate-pulse" />,
-  },
-);
 
 const STEM_OPTIONS: Array<{
   id: keyof CustomBouquetConfig['stems'];
   label: string;
   unit: string;
   price: number;
+  photo: string;
 }> = [
-  { id: 'rose', label: 'Садовая роза', unit: 'шт.', price: 65000 },
-  { id: 'peony', label: 'Воздушный пион', unit: 'шт.', price: 95000 },
-  { id: 'tulip', label: 'Тюльпан', unit: 'шт.', price: 45000 },
-  { id: 'lavender', label: 'Французская лаванда', unit: 'ветка', price: 35000 },
+  { id: 'rose', label: 'Садовая роза', unit: 'шт.', price: 65000, photo: '/images/bouquets/chanson-d-amour.jpg' },
+  { id: 'peony', label: 'Воздушный пион', unit: 'шт.', price: 95000, photo: '/images/bouquets/etoile-d-ivoire.jpg' },
+  { id: 'tulip', label: 'Тюльпан', unit: 'шт.', price: 45000, photo: '/images/bouquets/lavande-royale.jpg' },
+  { id: 'lavender', label: 'Французская лаванда', unit: 'ветка', price: 35000, photo: '/images/bouquets/matin-en-provence.jpg' },
 ];
 
 const EXTRA_OPTIONS: Array<{
   id: BouquetExtraKey;
   label: string;
   price: number;
-  visual3D?: boolean;
 }> = [
-  { id: 'eucalyptus', label: 'Эвкалипт Синерея', price: 65000, visual3D: true },
-  { id: 'gypsophila', label: 'Облачко гипсофилы', price: 55000, visual3D: true },
+  { id: 'eucalyptus', label: 'Эвкалипт Синерея', price: 65000 },
+  { id: 'gypsophila', label: 'Облачко гипсофилы', price: 55000 },
   { id: 'postcard', label: 'Открытка с каллиграфией', price: 35000 },
   { id: 'aquabox', label: 'Аквабокс + уход', price: 70000 },
   { id: 'aroma', label: 'Аромат лаванды', price: 45000 },
 ];
 
 const PALETTES: Array<{ id: CustomBouquetConfig['palette']; label: string; price: number; swatch: string }> = [
-  { id: 'lavender', label: 'Лавандовый', price: 60000, swatch: '#9F86C0' },
-  { id: 'milk', label: 'Молочно-белый', price: 40000, swatch: '#FAF8FD' },
-  { id: 'powder', label: 'Пудровый', price: 50000, swatch: '#E8C5D4' },
+  { id: 'lavender', label: 'Салатово-розовый', price: 60000, swatch: 'linear-gradient(135deg,#A8D682,#E49EB2)' },
+  { id: 'milk', label: 'Молочно-кремовый', price: 40000, swatch: '#FBF4F2' },
+  { id: 'powder', label: 'Пудрово-коричневый', price: 50000, swatch: 'linear-gradient(135deg,#E8B4C4,#9E7660)' },
 ];
 
 const WRAPS: Array<{ id: CustomBouquetConfig['wrap']; label: string; price: number }> = [
@@ -110,6 +101,26 @@ export function BuilderSection() {
   const wrapObj = WRAPS.find((w) => w.id === config.wrap)!;
   const totalPrice = totalStems > 0 ? stemsPrice + extrasPrice + paletteObj.price + wrapObj.price : 0;
 
+  // Pick the most representative real bouquet photograph for the current selection
+  const previewImage = useMemo(() => {
+    if (totalStems === 0) return '/images/bouquets/brume-d-iris.jpg';
+    const { rose, peony, tulip, lavender } = config.stems;
+    if (peony >= rose && peony >= tulip && peony > 0) {
+      return config.palette === 'milk'
+        ? '/images/bouquets/nuage-blanc.jpg'
+        : '/images/bouquets/etoile-d-ivoire.jpg';
+    }
+    if (tulip >= rose && tulip >= peony && tulip > 0) {
+      return '/images/bouquets/lavande-royale.jpg';
+    }
+    if (lavender > rose && lavender > peony && lavender > tulip) {
+      return '/images/bouquets/matin-en-provence.jpg';
+    }
+    if (config.palette === 'milk') return '/images/bouquets/nuage-blanc.jpg';
+    if (config.palette === 'powder') return '/images/bouquets/poudre-de-soie.jpg';
+    return '/images/bouquets/chanson-d-amour.jpg';
+  }, [config.stems, config.palette, totalStems]);
+
   const updateStem = (key: keyof CustomBouquetConfig['stems'], delta: number) => {
     setConfig((prev) => ({
       ...prev,
@@ -148,26 +159,26 @@ export function BuilderSection() {
     addItem({
       customConfig: config,
       title: buildSummaryTitle(),
-      imageUrl: '/images/bouquets/lavande-royale.jpg',
+      imageUrl: previewImage,
       size: 'M',
       unitPrice: totalPrice,
       quantity: 1,
     });
-    showToast('Ваш авторский букет из 3D-конструктора добавлен в корзину');
+    showToast('Ваш авторский букет добавлен в корзину');
   };
 
   const handleDiscussWithAI = () => {
     if (totalStems === 0) {
-      openChat('Хочу собрать свой авторский букет с нуля в 3D-конструкторе Velvet — какие цветы лучше сочетать?');
+      openChat('Хочу собрать свой авторский букет с нуля в ателье Velvet — какие цветы лучше сочетать?');
       return;
     }
     openChat(
-      `Я собрал свой букет в 3D-конструкторе: ${buildSummaryTitle()}, гамма «${paletteObj.label}» (~${totalPrice.toLocaleString('ru-RU')} сум). Подскажи, гармоничное ли это сочетание и что можно улучшить?`,
+      `Я собрал свой букет в конструкторе: ${buildSummaryTitle()}, гамма «${paletteObj.label}» (~${totalPrice.toLocaleString('ru-RU')} сум). Подскажи, гармоничное ли это сочетание и что можно улучшить?`,
     );
   };
 
   return (
-    <section id="builder" className="py-20 md:py-28 lg:py-32 bg-white relative z-10">
+    <section id="builder" className="py-20 md:py-28 lg:py-32 relative z-10">
       <div className="max-w-7xl mx-auto px-6 md:px-10 lg:px-12">
         <motion.div
           initial={{ opacity: 0, y: 18 }}
@@ -176,7 +187,7 @@ export function BuilderSection() {
           transition={{ duration: 0.6 }}
           className="text-center max-w-2xl mx-auto mb-12"
         >
-          <p className="text-[11px] uppercase tracking-[0.28em] text-velvet-lavender font-medium mb-2.5">
+          <p className="text-[11px] uppercase tracking-[0.28em] text-velvet-lavender font-semibold mb-2.5">
             {t('builderEyebrow')}
           </p>
           <h2 className="font-serif text-4xl sm:text-5xl tracking-tight leading-[1.1] text-velvet-ink">
@@ -188,33 +199,73 @@ export function BuilderSection() {
         </motion.div>
 
         <div className="grid grid-cols-1 lg:grid-cols-12 gap-8 items-stretch">
-          {/* 3D Canvas Preview */}
-          <div className="lg:col-span-6 rounded-3xl bg-velvet-milk border border-velvet-border shadow-velvet overflow-hidden relative min-h-[440px] sm:min-h-[540px]">
-            <BouquetBuilder3D config={config} />
+          {/* Left: Editorial Photo Preview (No 3D) */}
+          <div className="lg:col-span-6 rounded-3xl p-3 velvet-rose-surface border border-velvet-border shadow-velvet flex flex-col">
+            <div className="relative flex-1 min-h-[440px] sm:min-h-[540px] rounded-2xl overflow-hidden bg-velvet-milk">
+              <AnimatePresence mode="wait">
+                <motion.img
+                  key={previewImage}
+                  src={previewImage}
+                  alt="Превью авторского букета Velvet"
+                  initial={{ opacity: 0.25, scale: 1.04 }}
+                  animate={{ opacity: totalStems === 0 ? 0.35 : 1, scale: 1 }}
+                  exit={{ opacity: 0.25 }}
+                  transition={{ duration: 0.45 }}
+                  className="w-full h-full object-cover absolute inset-0"
+                />
+              </AnimatePresence>
 
-            <div className="pointer-events-none absolute top-5 left-5 right-5 flex items-center justify-between gap-2">
-              <span className="inline-flex items-center gap-1.5 rounded-full bg-white/90 backdrop-blur-md px-3.5 py-1.5 text-[11px] text-velvet-ink border border-velvet-border">
-                <Rotate3D className="w-3.5 h-3.5 text-velvet-lavender" />
-                <span>{t('rotateHint')}</span>
-              </span>
-              <span className="tabular-nums rounded-full bg-white/90 backdrop-blur-md px-3.5 py-1.5 text-[11px] font-medium text-velvet-lavender border border-velvet-border">
-                {totalStems > 0 ? `${t('stemsInBouquet')} ${totalStems}` : t('emptyBase')}
-              </span>
-            </div>
+              <div className="pointer-events-none absolute inset-0 bg-gradient-to-t from-black/55 via-black/10 to-transparent" />
 
-            {totalStems === 0 && (
-              <div className="pointer-events-none absolute inset-x-6 bottom-6 text-center">
-                <span className="inline-block rounded-full bg-white/95 backdrop-blur-md border border-velvet-border px-4 py-2 text-xs text-velvet-muted shadow-glass">
-                  {t('emptyPrompt')}
+              {/* Top badges */}
+              <div className="absolute top-4 left-4 right-4 flex items-center justify-between gap-2">
+                <span className="inline-flex items-center gap-1.5 rounded-full bg-white/90 backdrop-blur-md px-3.5 py-1.5 text-[11px] text-velvet-ink border border-velvet-border font-medium">
+                  <Flower2 className="w-3.5 h-3.5 text-velvet-lavender" />
+                  <span>{t('rotateHint')}</span>
+                </span>
+                <span className="tabular-nums rounded-full bg-white/90 backdrop-blur-md px-3.5 py-1.5 text-[11px] font-medium text-velvet-lavender border border-velvet-border">
+                  {totalStems > 0 ? `${t('stemsInBouquet')} ${totalStems}` : t('emptyBase')}
                 </span>
               </div>
-            )}
+
+              {/* Bottom live composition overlay */}
+              <div className="absolute inset-x-4 bottom-4">
+                {totalStems === 0 ? (
+                  <div className="rounded-2xl bg-white/90 backdrop-blur-md border border-velvet-border p-4 text-center">
+                    <p className="text-xs text-velvet-ink font-medium">{t('emptyPrompt')}</p>
+                  </div>
+                ) : (
+                  <div className="rounded-2xl bg-white/90 backdrop-blur-md border border-velvet-border p-4 space-y-2.5">
+                    <div className="flex flex-wrap gap-1.5">
+                      {STEM_OPTIONS.filter((s) => config.stems[s.id] > 0).map((s) => (
+                        <span
+                          key={s.id}
+                          className="tabular-nums rounded-full bg-velvet-milk border border-velvet-border px-2.5 py-1 text-[11px] font-medium text-velvet-ink"
+                        >
+                          {stemLabels[s.id].label} ×{config.stems[s.id]}
+                        </span>
+                      ))}
+                      {config.extras.map((exId) => (
+                        <span
+                          key={exId}
+                          className="rounded-full bg-velvet-mist px-2.5 py-1 text-[11px] font-medium text-velvet-lavender"
+                        >
+                          + {extraLabels[exId]}
+                        </span>
+                      ))}
+                    </div>
+                    <p className="text-[11px] text-velvet-muted">
+                      {paletteLabels[config.palette]} • {wrapLabels[config.wrap]}
+                    </p>
+                  </div>
+                )}
+              </div>
+            </div>
           </div>
 
-          {/* Configurator Controls */}
+          {/* Right: Configurator Controls */}
           <div className="lg:col-span-6 glass-card rounded-3xl p-6 sm:p-8 flex flex-col justify-between gap-6">
             <div className="space-y-6">
-              {/* Top Mode Switcher: From Scratch vs Signature Preset */}
               <div className="flex flex-wrap items-center justify-between gap-2 pb-4 border-b border-velvet-border">
                 <span className="text-[11px] font-semibold uppercase tracking-[0.2em] text-velvet-muted">
                   {t('step1Title')}
@@ -245,25 +296,34 @@ export function BuilderSection() {
                   return (
                     <div
                       key={stem.id}
-                      className={`rounded-2xl p-3.5 border transition-colors flex items-center justify-between gap-3 ${
+                      className={`rounded-2xl p-3 border transition-colors flex items-center justify-between gap-3 ${
                         count > 0
                           ? 'bg-velvet-milk border-velvet-lavender/80'
                           : 'bg-white border-velvet-border'
                       }`}
                     >
-                      <div className="min-w-0">
-                        <p className="text-sm font-medium text-velvet-ink truncate">{stemLabels[stem.id].label}</p>
-                        <p className="tabular-nums text-[11px] text-velvet-muted mt-0.5">
-                          {formatPrice(stem.price)} / {stemLabels[stem.id].unit}
-                        </p>
+                      <div className="flex items-center gap-2.5 min-w-0">
+                        <img
+                          src={stem.photo}
+                          alt={stemLabels[stem.id].label}
+                          className="w-10 h-10 rounded-xl object-cover shrink-0 border border-velvet-border"
+                        />
+                        <div className="min-w-0">
+                          <p className="text-sm font-medium text-velvet-ink truncate">
+                            {stemLabels[stem.id].label}
+                          </p>
+                          <p className="tabular-nums text-[11px] text-velvet-muted mt-0.5">
+                            {formatPrice(stem.price)} / {stemLabels[stem.id].unit}
+                          </p>
+                        </div>
                       </div>
-                      <div className="inline-flex items-center gap-2 rounded-full bg-white border border-velvet-border px-1.5 py-1 shrink-0">
+                      <div className="inline-flex items-center gap-1.5 rounded-full bg-white border border-velvet-border px-1.5 py-1 shrink-0">
                         <button
                           type="button"
                           onClick={() => updateStem(stem.id, -1)}
                           disabled={count === 0}
                           aria-label={`Уменьшить ${stem.label}`}
-                          className="w-6 h-6 rounded-full flex items-center justify-center text-velvet-plum hover:bg-velvet-mist/60 disabled:opacity-30 transition-colors"
+                          className="w-6 h-6 rounded-full flex items-center justify-center text-velvet-ink hover:bg-velvet-mist/60 disabled:opacity-30 transition-colors"
                         >
                           <Minus className="w-3 h-3" />
                         </button>
@@ -299,7 +359,7 @@ export function BuilderSection() {
                         onClick={() => toggleExtra(ex.id)}
                         className={`inline-flex items-center gap-1.5 rounded-full px-3.5 py-2 text-xs border transition-all ${
                           active
-                            ? 'bg-velvet-plum text-white border-velvet-plum'
+                            ? 'bg-velvet-plum text-white border-transparent'
                             : 'bg-velvet-milk/70 text-velvet-ink border-velvet-border hover:border-velvet-lavender'
                         }`}
                       >
@@ -318,7 +378,7 @@ export function BuilderSection() {
                 </div>
               </div>
 
-              {/* 3. Palette & Wrapping side-by-side */}
+              {/* 3. Palette & Wrapping */}
               <div className="grid grid-cols-1 sm:grid-cols-2 gap-5">
                 <div>
                   <p className="text-[11px] font-semibold uppercase tracking-[0.2em] text-velvet-muted mb-2.5">
@@ -340,7 +400,7 @@ export function BuilderSection() {
                         >
                           <span
                             className="w-6 h-6 rounded-full border border-velvet-border"
-                            style={{ backgroundColor: p.swatch }}
+                            style={{ background: p.swatch }}
                           />
                           <span className="text-[11px] font-medium text-velvet-ink leading-tight">
                             {paletteLabels[p.id]}
@@ -365,7 +425,7 @@ export function BuilderSection() {
                           onClick={() => setConfig((c) => ({ ...c, wrap: w.id }))}
                           className={`rounded-2xl p-2.5 text-left border transition-all ${
                             active
-                              ? 'bg-velvet-plum text-white border-velvet-plum'
+                              ? 'bg-velvet-plum text-white border-transparent'
                               : 'bg-velvet-milk/70 text-velvet-ink border-velvet-border hover:border-velvet-lavender'
                           }`}
                         >
