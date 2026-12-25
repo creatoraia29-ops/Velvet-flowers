@@ -2,8 +2,20 @@
 
 import React, { useMemo, useState } from 'react';
 import { AnimatePresence, motion } from 'framer-motion';
-import { ShoppingBag, Sparkles, Plus, Minus, RotateCcw, Check, Flower2 } from 'lucide-react';
+import {
+  ShoppingBag,
+  Sparkles,
+  Plus,
+  Minus,
+  RotateCcw,
+  Check,
+  Flower2,
+  Mail,
+  Droplets,
+  Wind,
+} from 'lucide-react';
 import { type BouquetExtraKey, type CustomBouquetConfig } from '@/lib/types';
+import { resolveBouquetPreview } from '@/lib/bouquetPreview';
 import { useCart } from '@/context/CartContext';
 import { useToast } from '@/context/ToastContext';
 import { usePreferences } from '@/context/PreferencesContext';
@@ -17,9 +29,9 @@ const STEM_OPTIONS: Array<{
   photo: string;
 }> = [
   { id: 'rose', label: 'Садовая роза', unit: 'шт.', price: 65000, photo: '/images/bouquets/chanson-d-amour.jpg' },
-  { id: 'peony', label: 'Воздушный пион', unit: 'шт.', price: 95000, photo: '/images/bouquets/etoile-d-ivoire.jpg' },
+  { id: 'peony', label: 'Воздушный пион', unit: 'шт.', price: 95000, photo: '/images/bouquets/variants/peony-pink.jpg' },
   { id: 'tulip', label: 'Тюльпан', unit: 'шт.', price: 45000, photo: '/images/bouquets/lavande-royale.jpg' },
-  { id: 'lavender', label: 'Французская лаванда', unit: 'ветка', price: 35000, photo: '/images/bouquets/matin-en-provence.jpg' },
+  { id: 'lavender', label: 'Французская лаванда', unit: 'ветка', price: 35000, photo: '/images/bouquets/variants/lavender-bouquet.jpg' },
 ];
 
 const EXTRA_OPTIONS: Array<{
@@ -35,9 +47,9 @@ const EXTRA_OPTIONS: Array<{
 ];
 
 const PALETTES: Array<{ id: CustomBouquetConfig['palette']; label: string; price: number; swatch: string }> = [
-  { id: 'lavender', label: 'Салатово-розовый', price: 60000, swatch: 'linear-gradient(135deg,#A8D682,#E49EB2)' },
-  { id: 'milk', label: 'Молочно-кремовый', price: 40000, swatch: '#FBF4F2' },
-  { id: 'powder', label: 'Пудрово-коричневый', price: 50000, swatch: 'linear-gradient(135deg,#E8B4C4,#9E7660)' },
+  { id: 'lavender', label: 'Салатово-розовый', price: 60000, swatch: 'linear-gradient(135deg,#9ABA7E,#CF90A3)' },
+  { id: 'milk', label: 'Молочно-кремовый', price: 40000, swatch: '#F7F1EE' },
+  { id: 'powder', label: 'Пудрово-коричневый', price: 50000, swatch: 'linear-gradient(135deg,#CF90A3,#8E6B58)' },
 ];
 
 const WRAPS: Array<{ id: CustomBouquetConfig['wrap']; label: string; price: number }> = [
@@ -64,7 +76,7 @@ export function BuilderSection() {
 
   const { addItem, openChat } = useCart();
   const { showToast } = useToast();
-  const { t, formatPrice } = usePreferences();
+  const { t, lang, formatPrice } = usePreferences();
 
   const stemLabels: Record<keyof CustomBouquetConfig['stems'], { label: string; unit: string }> = {
     rose: { label: t('flowerRose'), unit: t('unitPiece') },
@@ -101,25 +113,8 @@ export function BuilderSection() {
   const wrapObj = WRAPS.find((w) => w.id === config.wrap)!;
   const totalPrice = totalStems > 0 ? stemsPrice + extrasPrice + paletteObj.price + wrapObj.price : 0;
 
-  // Pick the most representative real bouquet photograph for the current selection
-  const previewImage = useMemo(() => {
-    if (totalStems === 0) return '/images/bouquets/brume-d-iris.jpg';
-    const { rose, peony, tulip, lavender } = config.stems;
-    if (peony >= rose && peony >= tulip && peony > 0) {
-      return config.palette === 'milk'
-        ? '/images/bouquets/nuage-blanc.jpg'
-        : '/images/bouquets/etoile-d-ivoire.jpg';
-    }
-    if (tulip >= rose && tulip >= peony && tulip > 0) {
-      return '/images/bouquets/lavande-royale.jpg';
-    }
-    if (lavender > rose && lavender > peony && lavender > tulip) {
-      return '/images/bouquets/matin-en-provence.jpg';
-    }
-    if (config.palette === 'milk') return '/images/bouquets/nuage-blanc.jpg';
-    if (config.palette === 'powder') return '/images/bouquets/poudre-de-soie.jpg';
-    return '/images/bouquets/chanson-d-amour.jpg';
-  }, [config.stems, config.palette, totalStems]);
+  // Dynamic photo + grading resolver covering every combination of stems, palette, wrap & extras
+  const preview = useMemo(() => resolveBouquetPreview(config), [config]);
 
   const updateStem = (key: keyof CustomBouquetConfig['stems'], delta: number) => {
     setConfig((prev) => ({
@@ -159,7 +154,7 @@ export function BuilderSection() {
     addItem({
       customConfig: config,
       title: buildSummaryTitle(),
-      imageUrl: previewImage,
+      imageUrl: preview.imageUrl,
       size: 'M',
       unitPrice: totalPrice,
       quantity: 1,
@@ -176,6 +171,10 @@ export function BuilderSection() {
       `Я собрал свой букет в конструкторе: ${buildSummaryTitle()}, гамма «${paletteObj.label}» (~${totalPrice.toLocaleString('ru-RU')} сум). Подскажи, гармоничное ли это сочетание и что можно улучшить?`,
     );
   };
+
+  const hasPostcard = config.extras.includes('postcard');
+  const hasAquabox = config.extras.includes('aquabox');
+  const hasAroma = config.extras.includes('aroma');
 
   return (
     <section id="builder" className="py-20 md:py-28 lg:py-32 relative z-10">
@@ -199,43 +198,89 @@ export function BuilderSection() {
         </motion.div>
 
         <div className="grid grid-cols-1 lg:grid-cols-12 gap-8 items-stretch">
-          {/* Left: Editorial Photo Preview (No 3D) */}
+          {/* Left: Dynamic Bouquet Photography Studio Preview */}
           <div className="lg:col-span-6 rounded-3xl p-3 velvet-rose-surface border border-velvet-border shadow-velvet flex flex-col">
-            <div className="relative flex-1 min-h-[440px] sm:min-h-[540px] rounded-2xl overflow-hidden bg-velvet-milk">
+            <div className="relative flex-1 min-h-[460px] sm:min-h-[560px] rounded-2xl overflow-hidden bg-velvet-milk">
               <AnimatePresence mode="wait">
                 <motion.img
-                  key={previewImage}
-                  src={previewImage}
-                  alt="Превью авторского букета Velvet"
-                  initial={{ opacity: 0.25, scale: 1.04 }}
-                  animate={{ opacity: totalStems === 0 ? 0.35 : 1, scale: 1 }}
-                  exit={{ opacity: 0.25 }}
-                  transition={{ duration: 0.45 }}
+                  key={`${preview.imageUrl}-${config.palette}`}
+                  src={preview.imageUrl}
+                  alt={lang === 'uz' ? preview.captionUz : preview.captionRu}
+                  style={{ filter: preview.filterStyle }}
+                  initial={{ opacity: 0.2, scale: 1.03 }}
+                  animate={{ opacity: totalStems === 0 ? 0.32 : 1, scale: 1 }}
+                  exit={{ opacity: 0.2 }}
+                  transition={{ duration: 0.4 }}
                   className="w-full h-full object-cover absolute inset-0"
                 />
               </AnimatePresence>
 
-              <div className="pointer-events-none absolute inset-0 bg-gradient-to-t from-black/55 via-black/10 to-transparent" />
+              {/* Subtle palette editorial tint */}
+              <div
+                className="pointer-events-none absolute inset-0 transition-all duration-500"
+                style={{ background: preview.tintGradient }}
+              />
+              <div className="pointer-events-none absolute inset-0 bg-gradient-to-t from-black/65 via-black/15 to-transparent" />
 
-              {/* Top badges */}
+              {/* Top bar: Live caption & stem count */}
               <div className="absolute top-4 left-4 right-4 flex items-center justify-between gap-2">
-                <span className="inline-flex items-center gap-1.5 rounded-full bg-white/90 backdrop-blur-md px-3.5 py-1.5 text-[11px] text-velvet-ink border border-velvet-border font-medium">
-                  <Flower2 className="w-3.5 h-3.5 text-velvet-lavender" />
-                  <span>{t('rotateHint')}</span>
+                <span className="inline-flex items-center gap-1.5 rounded-full bg-white/92 backdrop-blur-md px-3.5 py-1.5 text-[11px] text-velvet-ink border border-velvet-border font-medium">
+                  <Flower2 className="w-3.5 h-3.5 text-velvet-lavender shrink-0" />
+                  <span className="truncate max-w-[230px] sm:max-w-xs">
+                    {lang === 'uz' ? preview.captionUz : preview.captionRu}
+                  </span>
                 </span>
-                <span className="tabular-nums rounded-full bg-white/90 backdrop-blur-md px-3.5 py-1.5 text-[11px] font-medium text-velvet-lavender border border-velvet-border">
+                <span className="tabular-nums rounded-full bg-white/92 backdrop-blur-md px-3 py-1.5 text-[11px] font-medium text-velvet-lavender border border-velvet-border shrink-0">
                   {totalStems > 0 ? `${t('stemsInBouquet')} ${totalStems}` : t('emptyBase')}
                 </span>
               </div>
 
-              {/* Bottom live composition overlay */}
-              <div className="absolute inset-x-4 bottom-4">
+              {/* Visual Postcard Preview when "Открытка с каллиграфией" is selected */}
+              <AnimatePresence>
+                {hasPostcard && (
+                  <motion.div
+                    initial={{ opacity: 0, y: -10, rotate: 4 }}
+                    animate={{ opacity: 1, y: 0, rotate: 2 }}
+                    exit={{ opacity: 0, y: -10 }}
+                    className="absolute top-16 right-4 w-36 rounded-xl bg-[#FCF9F7] text-[#2A201C] border border-[#E4DAD4] shadow-lg p-3 pointer-events-none"
+                  >
+                    <div className="flex items-center justify-between text-[9px] uppercase tracking-[0.2em] text-[#7E5E4C]">
+                      <span>Velvet</span>
+                      <Mail className="w-3 h-3" />
+                    </div>
+                    <p className="font-serif italic text-xs mt-1.5 leading-snug text-[#2A201C]">
+                      «Для особенного момента»
+                    </p>
+                  </motion.div>
+                )}
+              </AnimatePresence>
+
+              {/* Bottom Studio Spec Card */}
+              <div className="absolute inset-x-4 bottom-4 space-y-2">
+                {/* Active accessory visual badges (Aquabox / Aroma) */}
+                {(hasAquabox || hasAroma) && (
+                  <div className="flex flex-wrap gap-2">
+                    {hasAquabox && (
+                      <span className="inline-flex items-center gap-1.5 rounded-full bg-white/92 backdrop-blur-md border border-velvet-border px-3 py-1 text-[11px] font-medium text-velvet-ink">
+                        <Droplets className="w-3.5 h-3.5 text-velvet-lavender" />
+                        {extraLabels.aquabox}
+                      </span>
+                    )}
+                    {hasAroma && (
+                      <span className="inline-flex items-center gap-1.5 rounded-full bg-white/92 backdrop-blur-md border border-velvet-border px-3 py-1 text-[11px] font-medium text-velvet-ink">
+                        <Wind className="w-3.5 h-3.5 text-velvet-lavender" />
+                        {extraLabels.aroma}
+                      </span>
+                    )}
+                  </div>
+                )}
+
                 {totalStems === 0 ? (
-                  <div className="rounded-2xl bg-white/90 backdrop-blur-md border border-velvet-border p-4 text-center">
+                  <div className="rounded-2xl bg-white/92 backdrop-blur-md border border-velvet-border p-4 text-center">
                     <p className="text-xs text-velvet-ink font-medium">{t('emptyPrompt')}</p>
                   </div>
                 ) : (
-                  <div className="rounded-2xl bg-white/90 backdrop-blur-md border border-velvet-border p-4 space-y-2.5">
+                  <div className="rounded-2xl bg-white/92 backdrop-blur-md border border-velvet-border p-4 space-y-2.5">
                     <div className="flex flex-wrap gap-1.5">
                       {STEM_OPTIONS.filter((s) => config.stems[s.id] > 0).map((s) => (
                         <span
@@ -254,9 +299,10 @@ export function BuilderSection() {
                         </span>
                       ))}
                     </div>
-                    <p className="text-[11px] text-velvet-muted">
-                      {paletteLabels[config.palette]} • {wrapLabels[config.wrap]}
-                    </p>
+                    <div className="flex items-center justify-between text-[11px] text-velvet-muted pt-1 border-t border-velvet-border/70">
+                      <span>{paletteLabels[config.palette]}</span>
+                      <span className="font-medium text-velvet-ink">{wrapLabels[config.wrap]}</span>
+                    </div>
                   </div>
                 )}
               </div>

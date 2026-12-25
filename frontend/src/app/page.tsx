@@ -5,7 +5,6 @@ import Link from 'next/link';
 import { motion } from 'framer-motion';
 import { Sparkles, Truck, ShieldCheck, Flower2 } from 'lucide-react';
 import { Preloader } from '@/components/ui/Preloader';
-import { AmbientParticles } from '@/components/three/AmbientParticles';
 import { Header } from '@/components/storefront/Header';
 import { HeroSection } from '@/components/storefront/HeroSection';
 import { CatalogSection } from '@/components/storefront/CatalogSection';
@@ -18,7 +17,6 @@ export default function HomePage() {
   return (
     <div className="relative min-h-screen bg-white overflow-x-hidden">
       <Preloader />
-      <AmbientParticles />
       <Header />
 
       <main>

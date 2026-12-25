@@ -3,55 +3,52 @@
 @tailwind utilities;
 
 /* =========================================================================
-   VELVET DESIGN SYSTEM — SAGE GREEN (САЛАТОВЫЙ), SOFT BROWN & ROSE GRADIENT
+   VELVET DESIGN SYSTEM — REFINED SAGE, WARM WALNUT-BROWN & DUSTY ROSE
+   Serious Haute-Floristry Editorial Palette (Dark & Light)
    ========================================================================= */
 :root,
 [data-theme='dark'] {
-  /* Deep warm espresso-mocha + luminous pistachio green + soft rose blush */
-  --v-surface-rgb: 27 20 18;       /* #1B1412 — deep warm cocoa-espresso */
-  --v-bg-alt-rgb: 36 28 24;        /* #241C18 — soft mocha surface */
-  --v-mist-rgb: 54 43 37;          /* #362B25 — warm taupe highlight */
-  --v-lavender-rgb: 168 214 130;   /* #A8D682 — fresh luminous салатовый */
-  --v-plum-rgb: 158 118 96;        /* #9E7660 — нежно-коричневый caramel-taupe */
-  --v-plum-dark-rgb: 132 95 76;    /* #845F4C — deeper warm brown hover */
-  --v-ink-rgb: 251 244 242;        /* #FBF4F2 — warm rose-ivory text */
-  --v-muted-rgb: 198 179 172;      /* #C6B3AC — dusty warm taupe text */
-  --v-border-rgb: 66 52 46;        /* #42342E — warm cocoa hairline */
+  --v-surface-rgb: 23 18 16;       /* #171210 — deep architectural espresso */
+  --v-bg-alt-rgb: 31 25 22;        /* #1F1916 — warm walnut surface */
+  --v-mist-rgb: 46 38 33;          /* #2E2621 — muted cocoa highlight */
+  --v-lavender-rgb: 154 186 126;   /* #9ABA7E — noble muted салатовый / sage */
+  --v-plum-rgb: 142 107 88;        /* #8E6B58 — refined warm brown */
+  --v-plum-dark-rgb: 118 86 69;    /* #765645 — deeper cocoa hover */
+  --v-ink-rgb: 247 241 238;        /* #F7F1EE — warm alabaster text */
+  --v-muted-rgb: 178 163 156;      /* #B2A39C — restrained taupe text */
+  --v-border-rgb: 56 46 41;        /* #382E29 — crisp architectural hairline */
 
-  --v-panel-bg: rgba(31, 23, 20, 0.84);
-  --v-card-bg: linear-gradient(155deg, rgba(44, 34, 30, 0.94) 0%, rgba(33, 25, 23, 0.96) 100%);
-  --v-hero-glow: radial-gradient(circle at 14% 18%, rgba(168, 214, 130, 0.16), transparent 46%),
-    radial-gradient(circle at 86% 24%, rgba(236, 158, 182, 0.22), transparent 46%),
-    radial-gradient(circle at 52% 88%, rgba(158, 118, 96, 0.16), transparent 50%);
-  --v-rose-grad: linear-gradient(135deg, #9e7660 0%, #d4899f 55%, #a8d682 100%);
-  --v-cta-grad: linear-gradient(135deg, #9c745e 0%, #c97f95 100%);
-  --v-shadow: 0 22px 54px -20px rgba(10, 5, 4, 0.65);
-  --v-shadow-lg: 0 32px 72px -22px rgba(10, 5, 4, 0.8);
-  --v-shadow-glass: 0 12px 34px -14px rgba(10, 5, 4, 0.52);
+  --v-panel-bg: rgba(23, 18, 16, 0.88);
+  --v-card-bg: #1e1815;
+  --v-hero-glow: radial-gradient(circle at 12% 10%, rgba(154, 186, 126, 0.09), transparent 44%),
+    radial-gradient(circle at 88% 18%, rgba(206, 146, 164, 0.12), transparent 42%);
+  --v-rose-grad: linear-gradient(135deg, #9aba7e 0%, #cf90a3 52%, #b58d78 100%);
+  --v-cta-grad: linear-gradient(135deg, #866350 0%, #b3788b 100%);
+  --v-shadow: 0 20px 48px -22px rgba(6, 3, 2, 0.72);
+  --v-shadow-lg: 0 30px 66px -24px rgba(6, 3, 2, 0.85);
+  --v-shadow-glass: 0 12px 30px -16px rgba(6, 3, 2, 0.6);
 }
 
 [data-theme='light'] {
-  /* Soft pistachio-green + warm latte-brown + pastel rose-pink gradient */
-  --v-surface-rgb: 253 249 247;    /* #FDF9F7 — warm cream-rose porcelain */
-  --v-bg-alt-rgb: 242 247 236;     /* #F2F7EC — airy pastel салатовый tint */
-  --v-mist-rgb: 228 239 216;       /* #E4EFD8 — soft салатовый pill */
-  --v-lavender-rgb: 122 174 84;    /* #7AAE54 — fresh botanical салатовый */
-  --v-plum-rgb: 138 102 82;        /* #8A6652 — нежно-коричневый latte-cocoa */
-  --v-plum-dark-rgb: 112 80 63;    /* #70503F — rich warm brown hover */
-  --v-ink-rgb: 51 38 32;           /* #332620 — deep chocolate-brown ink */
-  --v-muted-rgb: 126 108 99;       /* #7E6C63 — muted warm taupe */
-  --v-border-rgb: 232 220 214;     /* #E8DCD6 — soft rose-beige border */
+  --v-surface-rgb: 252 249 247;    /* #FCF9F7 — quiet warm porcelain */
+  --v-bg-alt-rgb: 244 247 240;     /* #F4F7F0 — subtle sage-salatovy linen */
+  --v-mist-rgb: 232 238 224;       /* #E8EEE0 — restrained sage pill */
+  --v-lavender-rgb: 109 148 82;    /* #6D9452 — architectural botanical sage */
+  --v-plum-rgb: 126 94 76;         /* #7E5E4C — noble soft warm brown */
+  --v-plum-dark-rgb: 101 74 59;    /* #654A3B — deep walnut hover */
+  --v-ink-rgb: 42 32 28;           /* #2A201C — serious dark espresso ink */
+  --v-muted-rgb: 118 103 96;       /* #766760 — muted taupe */
+  --v-border-rgb: 228 218 212;     /* #E4DAD4 — refined hairline */
 
-  --v-panel-bg: rgba(253, 249, 247, 0.86);
-  --v-card-bg: linear-gradient(155deg, rgba(255, 255, 255, 0.96) 0%, rgba(252, 244, 246, 0.94) 100%);
-  --v-hero-glow: radial-gradient(circle at 12% 16%, rgba(164, 212, 126, 0.24), transparent 44%),
-    radial-gradient(circle at 88% 22%, rgba(242, 174, 196, 0.34), transparent 46%),
-    radial-gradient(circle at 50% 85%, rgba(188, 150, 128, 0.16), transparent 48%);
-  --v-rose-grad: linear-gradient(135deg, #8a6652 0%, #d68ba2 55%, #7aae54 100%);
-  --v-cta-grad: linear-gradient(135deg, #8a6652 0%, #c97f95 100%);
-  --v-shadow: 0 20px 50px -20px rgba(138, 102, 82, 0.16);
-  --v-shadow-lg: 0 28px 64px -22px rgba(138, 102, 82, 0.22);
-  --v-shadow-glass: 0 10px 30px -15px rgba(138, 102, 82, 0.12);
+  --v-panel-bg: rgba(252, 249, 247, 0.9);
+  --v-card-bg: #ffffff;
+  --v-hero-glow: radial-gradient(circle at 12% 10%, rgba(154, 186, 126, 0.14), transparent 44%),
+    radial-gradient(circle at 88% 18%, rgba(218, 162, 178, 0.2), transparent 44%);
+  --v-rose-grad: linear-gradient(135deg, #6d9452 0%, #c07b90 54%, #7e5e4c 100%);
+  --v-cta-grad: linear-gradient(135deg, #7e5e4c 0%, #b47789 100%);
+  --v-shadow: 0 18px 46px -22px rgba(96, 70, 56, 0.14);
+  --v-shadow-lg: 0 26px 60px -22px rgba(96, 70, 56, 0.19);
+  --v-shadow-glass: 0 10px 26px -14px rgba(96, 70, 56, 0.1);
 }
 
 html {
@@ -82,34 +79,32 @@ body {
 
 .velvet-rose-surface {
   background: linear-gradient(
-    135deg,
-    rgba(168, 214, 130, 0.16) 0%,
-    rgba(232, 158, 182, 0.24) 55%,
-    rgba(158, 118, 96, 0.18) 100%
+    145deg,
+    rgba(154, 186, 126, 0.12) 0%,
+    rgba(207, 144, 163, 0.16) 55%,
+    rgba(142, 107, 88, 0.14) 100%
   );
 }
 
-/* Adapt bg-white utility seamlessly in dark cocoa theme */
 [data-theme='dark'] .bg-white {
   background-color: rgb(var(--v-surface-rgb));
 }
 [data-theme='dark'] .bg-white\/95 {
-  background-color: rgba(27, 20, 18, 0.95);
+  background-color: rgba(23, 18, 16, 0.96);
 }
 [data-theme='dark'] .bg-white\/90 {
-  background-color: rgba(36, 28, 24, 0.9);
+  background-color: rgba(31, 25, 22, 0.92);
 }
 [data-theme='dark'] .bg-white\/85 {
-  background-color: rgba(31, 23, 20, 0.86);
+  background-color: rgba(27, 21, 19, 0.88);
 }
 [data-theme='dark'] .bg-white\/80 {
-  background-color: rgba(27, 20, 18, 0.84);
+  background-color: rgba(23, 18, 16, 0.86);
 }
 [data-theme='dark'] .hover\:bg-white:hover {
   background-color: rgb(var(--v-mist-rgb));
 }
 
-/* Primary CTA buttons get a subtle soft brown -> rose-pink luxury gradient */
 .bg-velvet-plum {
   background-image: var(--v-cta-grad);
 }
