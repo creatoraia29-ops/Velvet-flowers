@@ -24,13 +24,13 @@ export default function HomePage() {
       </main>
 
       <footer className="relative z-10 border-t border-velvet-border bg-white/80 backdrop-blur-md">
-        <div className="max-w-7xl mx-auto px-6 md:px-10 lg:px-12 pt-10 pb-20 lg:py-12 grid grid-cols-1 md:grid-cols-3 items-center gap-6">
+        <div className="max-w-7xl mx-auto px-6 md:px-10 lg:px-12 pt-10 pb-20 lg:py-12 grid grid-cols-1 md:grid-cols-[1fr_auto_1fr] items-center gap-6">
           <div className="md:justify-self-start">
             <p className="font-serif text-3xl tracking-[0.04em] text-velvet-ink leading-none">Velvet</p>
             <p className="text-xs text-velvet-muted mt-2">{t('footerAddress')}</p>
           </div>
 
-          <div className="flex flex-wrap items-center md:justify-self-center gap-6 lg:gap-7 text-xs font-medium text-velvet-muted whitespace-nowrap">
+          <div className="flex flex-wrap md:flex-nowrap items-center md:justify-self-center gap-6 lg:gap-7 text-xs font-medium text-velvet-muted whitespace-nowrap">
             <a href="#catalog" className="hover:text-velvet-plum transition-colors">
               {t('navCollection')}
             </a>
