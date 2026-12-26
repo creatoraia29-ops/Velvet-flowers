@@ -463,13 +463,49 @@ select option {
   }
 }
 
+/* Minimalist Falling Petals in Hero */
+.velvet-hero-petal {
+  position: absolute;
+  top: -24px;
+  pointer-events: none;
+  border-radius: 75% 25% 70% 30% / 60% 40% 60% 40%;
+  will-change: transform, opacity;
+  animation-name: velvetHeroFall;
+  animation-timing-function: linear;
+  animation-iteration-count: infinite;
+}
+
+@keyframes velvetHeroFall {
+  0% {
+    opacity: 0;
+    transform: translate3d(0, -10px, 0) rotate(0deg);
+  }
+  12% {
+    opacity: var(--petal-opacity, 0.45);
+  }
+  50% {
+    transform: translate3d(var(--petal-sway, 26px), 48vh, 0) rotate(140deg);
+  }
+  88% {
+    opacity: var(--petal-opacity, 0.4);
+  }
+  100% {
+    opacity: 0;
+    transform: translate3d(calc(var(--petal-sway, 26px) * -0.6), 92vh, 0) rotate(290deg);
+  }
+}
+
 @media (prefers-reduced-motion: reduce) {
   html {
     scroll-behavior: auto;
   }
   .velvet-pin-pulse,
-  .velvet-ai-petal {
+  .velvet-ai-petal,
+  .velvet-hero-petal {
     animation: none !important;
+  }
+  .velvet-hero-petal {
+    display: none !important;
   }
   .velvet-btn-press:hover,
   .velvet-btn-press:active,

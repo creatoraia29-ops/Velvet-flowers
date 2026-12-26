@@ -7,6 +7,26 @@ import { MagneticButton } from '@/components/ui/MagneticButton';
 import { useCart } from '@/context/CartContext';
 import { usePreferences } from '@/context/PreferencesContext';
 
+const HERO_PETALS: Array<{
+  left: string;
+  size: number;
+  duration: string;
+  delay: string;
+  sway: string;
+  opacity: number;
+  color: string;
+}> = [
+  { left: '6%', size: 10, duration: '13s', delay: '-2s', sway: '22px', opacity: 0.45, color: '#F4CED7' },
+  { left: '16%', size: 8, duration: '16s', delay: '-7s', sway: '-18px', opacity: 0.38, color: '#E8A8B8' },
+  { left: '27%', size: 12, duration: '14s', delay: '-4s', sway: '28px', opacity: 0.35, color: '#F9E4E8' },
+  { left: '38%', size: 9, duration: '17s', delay: '-11s', sway: '-24px', opacity: 0.42, color: '#F4CED7' },
+  { left: '49%', size: 11, duration: '15s', delay: '-6s', sway: '20px', opacity: 0.34, color: '#D4728A' },
+  { left: '61%', size: 8, duration: '13.5s', delay: '-9s', sway: '-22px', opacity: 0.4, color: '#F4CED7' },
+  { left: '72%', size: 12, duration: '16.5s', delay: '-3s', sway: '26px', opacity: 0.36, color: '#E8A8B8' },
+  { left: '83%', size: 9, duration: '14.5s', delay: '-10s', sway: '-20px', opacity: 0.44, color: '#F4CED7' },
+  { left: '92%', size: 10, duration: '15.5s', delay: '-5s', sway: '18px', opacity: 0.38, color: '#F9E4E8' },
+];
+
 export function HeroSection() {
   const { openChat } = useCart();
   const { t, lang } = usePreferences();
@@ -16,8 +36,30 @@ export function HeroSection() {
   };
 
   return (
-    <section className="relative pt-10 pb-16 md:pt-14 md:pb-20 lg:pt-16 lg:pb-24">
-      <div className="max-w-7xl mx-auto px-6 md:px-10 lg:px-12 grid grid-cols-1 lg:grid-cols-12 gap-10 lg:gap-14 items-center">
+    <section className="relative overflow-hidden pt-10 pb-16 md:pt-14 md:pb-20 lg:pt-16 lg:pb-24">
+      {/* Minimalist falling blush petals in Hero background */}
+      <div aria-hidden="true" className="pointer-events-none absolute inset-0 overflow-hidden z-0">
+        {HERO_PETALS.map((p, idx) => (
+          <span
+            key={idx}
+            className="velvet-hero-petal"
+            style={
+              {
+                left: p.left,
+                width: `${p.size}px`,
+                height: `${Math.round(p.size * 0.72)}px`,
+                backgroundColor: p.color,
+                animationDuration: p.duration,
+                animationDelay: p.delay,
+                '--petal-sway': p.sway,
+                '--petal-opacity': p.opacity,
+              } as React.CSSProperties
+            }
+          />
+        ))}
+      </div>
+
+      <div className="relative z-10 max-w-7xl mx-auto px-6 md:px-10 lg:px-12 grid grid-cols-1 lg:grid-cols-12 gap-10 lg:gap-14 items-center">
         {/* Left 6 cols: Clean Editorial Copy */}
         <motion.div
           initial={{ opacity: 0, y: 14 }}
