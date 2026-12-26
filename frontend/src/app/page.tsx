@@ -30,7 +30,7 @@ export default function HomePage() {
             <p className="text-xs text-velvet-muted mt-2">{t('footerAddress')}</p>
           </div>
 
-          <div className="flex flex-wrap items-center md:justify-self-center gap-6 lg:gap-7 text-xs font-medium text-velvet-muted">
+          <div className="flex flex-wrap items-center md:justify-self-center gap-6 lg:gap-7 text-xs font-medium text-velvet-muted whitespace-nowrap">
             <a href="#catalog" className="hover:text-velvet-plum transition-colors">
               {t('navCollection')}
             </a>
@@ -44,10 +44,9 @@ export default function HomePage() {
               href="https://myakish-amber.vercel.app/"
               target="_blank"
               rel="noopener noreferrer"
-              className="velvet-btn-press inline-flex items-center gap-1 rounded-full bg-velvet-milk border border-velvet-border hover:border-velvet-plum px-3.5 py-1.5 text-velvet-plum hover:text-velvet-plum-dark transition-colors"
+              className="hover:text-velvet-plum transition-colors"
             >
-              <span>{lang === 'uz' ? 'Desertlar' : 'Десерты'}</span>
-              <span aria-hidden="true" className="text-[11px] leading-none">↗</span>
+              {lang === 'uz' ? 'Desertlar' : 'Десерты'}
             </a>
           </div>
 
