@@ -11,6 +11,9 @@ export function HeroSection() {
   const { openChat } = useCart();
   const { t, lang } = usePreferences();
 
+  const scrollToBuilder = () => {
+    document.getElementById('builder')?.scrollIntoView({ behavior: 'smooth' });
+  };
   const scrollToCatalog = () => {
     document.getElementById('catalog')?.scrollIntoView({ behavior: 'smooth' });
   };
@@ -44,24 +47,14 @@ export function HeroSection() {
           </p>
 
           <div className="flex flex-wrap items-center gap-3.5">
-            <MagneticButton size="lg" variant="primary" onClick={scrollToCatalog}>
-              <span>{t('heroCtaCatalog')}</span>
-              <ArrowDownRight className="w-4 h-4" />
+            <MagneticButton size="lg" variant="primary" onClick={scrollToBuilder}>
+              <Sparkles className="w-4 h-4" />
+              <span>{lang === 'uz' ? '3D-guldasta yig‘ish' : 'Собрать 3D-букет'}</span>
             </MagneticButton>
 
-            <MagneticButton
-              size="lg"
-              variant="secondary"
-              onClick={() =>
-                openChat(
-                  lang === 'uz'
-                    ? 'Romantik kecha uchun 1 100 000 so‘mgacha nafis guldasta tanlab bering'
-                    : 'Помоги подобрать нежный букет на романтический вечер до 1 100 000 сум',
-                )
-              }
-            >
-              <Sparkles className="w-4 h-4 text-velvet-lavender" />
-              <span>{t('heroCtaAi')}</span>
+            <MagneticButton size="lg" variant="secondary" onClick={scrollToCatalog}>
+              <span>{lang === 'uz' ? 'Kolleksiyani ko‘rish' : 'Смотреть каталог'}</span>
+              <ArrowDownRight className="w-4 h-4 text-velvet-lavender" />
             </MagneticButton>
           </div>
 

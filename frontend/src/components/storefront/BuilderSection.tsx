@@ -1,6 +1,7 @@
 'use client';
 
-import React, { useMemo, useState } from 'react';
+import React, { useEffect, useMemo, useState } from 'react';
+import dynamic from 'next/dynamic';
 import { AnimatePresence, motion } from 'framer-motion';
 import {
   ShoppingBag,
@@ -13,6 +14,9 @@ import {
   Mail,
   Droplets,
   Wind,
+  Box,
+  Image as ImageIcon,
+  Ruler,
 } from 'lucide-react';
 import { type BouquetExtraKey, type CustomBouquetConfig } from '@/lib/types';
 import { resolveBouquetPreview } from '@/lib/bouquetPreview';
@@ -20,6 +24,16 @@ import { useCart } from '@/context/CartContext';
 import { useToast } from '@/context/ToastContext';
 import { usePreferences } from '@/context/PreferencesContext';
 import { MagneticButton } from '@/components/ui/MagneticButton';
+
+const BouquetBuilder3D = dynamic(
+  () => import('@/components/three/BouquetBuilder3D').then((m) => m.BouquetBuilder3D),
+  {
+    ssr: false,
+    loading: () => <div className="w-full h-full bg-velvet-milk animate-pulse" />,
+  },
+);
+
+type SceneMode = 'studio' | 'table' | 'interior';
 
 const STEM_OPTIONS: Array<{
   id: keyof CustomBouquetConfig['stems'];
@@ -73,6 +87,19 @@ const EMPTY_PRESET: CustomBouquetConfig = {
 
 export function BuilderSection() {
   const [config, setConfig] = useState<CustomBouquetConfig>(SIGNATURE_PRESET);
+  const [viewMode, setViewMode] = useState<'photo' | '3d'>('photo');
+  const [sceneMode, setSceneMode] = useState<SceneMode>('studio');
+
+  useEffect(() => {
+    const handler = (e: Event) => {
+      const detail = (e as CustomEvent<CustomBouquetConfig>).detail;
+      if (detail?.stems) {
+        setConfig(detail);
+      }
+    };
+    window.addEventListener('velvet:apply-builder-preset', handler);
+    return () => window.removeEventListener('velvet:apply-builder-preset', handler);
+  }, []);
 
   const { addItem, openChat } = useCart();
   const { showToast } = useToast();
@@ -202,22 +229,107 @@ export function BuilderSection() {
         </motion.div>
 
         <div className="grid grid-cols-1 lg:grid-cols-12 gap-8 items-stretch">
-          {/* Left: Dynamic Bouquet Photography Studio Preview */}
-          <div className="lg:col-span-6 rounded-3xl p-3 velvet-rose-surface border border-velvet-border shadow-velvet flex flex-col">
-            <div className="relative flex-1 min-h-[460px] sm:min-h-[560px] rounded-2xl overflow-hidden bg-velvet-milk">
-              <AnimatePresence mode="wait">
-                <motion.img
-                  key={`${preview.imageUrl}-${config.palette}`}
-                  src={preview.imageUrl}
-                  alt={lang === 'uz' ? preview.captionUz : preview.captionRu}
-                  style={{ filter: preview.filterStyle }}
-                  initial={{ opacity: 0.2, scale: 1.03 }}
-                  animate={{ opacity: totalStems === 0 ? 0.32 : 1, scale: 1 }}
-                  exit={{ opacity: 0.2 }}
-                  transition={{ duration: 0.4 }}
-                  className="w-full h-full object-cover absolute inset-0"
-                />
-              </AnimatePresence>
+          {/* Left: Dynamic Bouquet Photography & Optional 3D Studio Preview */}
+          <div className="lg:col-span-6 rounded-3xl p-3 velvet-rose-surface border border-velvet-border shadow-velvet flex flex-col gap-3">
+            {/* Mode & Scene Switcher Bar */}
+            <div className="flex flex-wrap items-center justify-between gap-2 px-1">
+              <div className="inline-flex items-center rounded-full bg-velvet-milk border border-velvet-border p-0.5 text-[11px] font-medium">
+                {(
+                  [
+                    { id: 'studio', label: 'Студия' },
+                    { id: 'table', label: 'На столе' },
+                    { id: 'interior', label: 'В интерьере' },
+                  ] as const
+                ).map((s) => (
+                  <button
+                    key={s.id}
+                    type="button"
+                    onClick={() => setSceneMode(s.id)}
+                    className={`px-3 py-1 rounded-full transition-colors ${
+                      sceneMode === s.id
+                        ? 'bg-velvet-plum text-white'
+                        : 'text-velvet-muted hover:text-velvet-ink'
+                    }`}
+                  >
+                    {s.label}
+                  </button>
+                ))}
+              </div>
+
+              <div className="inline-flex items-center rounded-full bg-velvet-milk border border-velvet-border p-0.5 text-[11px] font-medium">
+                <button
+                  type="button"
+                  onClick={() => setViewMode('photo')}
+                  className={`inline-flex items-center gap-1 px-3 py-1 rounded-full transition-colors ${
+                    viewMode === 'photo'
+                      ? 'bg-velvet-plum text-white'
+                      : 'text-velvet-muted hover:text-velvet-ink'
+                  }`}
+                >
+                  <ImageIcon className="w-3 h-3" />
+                  Фото
+                </button>
+                <button
+                  type="button"
+                  onClick={() => setViewMode('3d')}
+                  className={`inline-flex items-center gap-1 px-3 py-1 rounded-full transition-colors ${
+                    viewMode === '3d'
+                      ? 'bg-velvet-plum text-white'
+                      : 'text-velvet-muted hover:text-velvet-ink'
+                  }`}
+                >
+                  <Box className="w-3 h-3" />
+                  3D
+                </button>
+              </div>
+            </div>
+
+            <div
+              className={`relative flex-1 min-h-[440px] sm:min-h-[530px] rounded-2xl overflow-hidden transition-all duration-500 ${
+                sceneMode === 'table'
+                  ? 'bg-gradient-to-b from-[#2A221E] via-[#3A2E28] to-[#524036]'
+                  : sceneMode === 'interior'
+                    ? 'bg-gradient-to-b from-[#232821] via-[#2C2623] to-[#1D1816]'
+                    : 'bg-velvet-milk'
+              }`}
+            >
+              {viewMode === '3d' ? (
+                <div className="w-full h-full absolute inset-0">
+                  <BouquetBuilder3D config={config} />
+                </div>
+              ) : (
+                <AnimatePresence mode="wait">
+                  <motion.img
+                    key={`${preview.imageUrl}-${config.palette}-${sceneMode}`}
+                    src={preview.imageUrl}
+                    alt={lang === 'uz' ? preview.captionUz : preview.captionRu}
+                    style={{ filter: preview.filterStyle }}
+                    initial={{ opacity: 0.2, scale: 1.03 }}
+                    animate={{
+                      opacity: totalStems === 0 ? 0.32 : 1,
+                      scale: sceneMode === 'studio' ? 1 : sceneMode === 'table' ? 0.86 : 0.74,
+                      y: sceneMode === 'studio' ? 0 : sceneMode === 'table' ? -8 : -16,
+                    }}
+                    exit={{ opacity: 0.2 }}
+                    transition={{ duration: 0.45 }}
+                    className={`w-full h-full object-cover absolute inset-0 ${
+                      sceneMode !== 'studio' ? 'rounded-2xl shadow-2xl' : ''
+                    }`}
+                  />
+                </AnimatePresence>
+              )}
+
+              {/* Scale reference cue when viewing "На столе" or "В интерьере" */}
+              {sceneMode !== 'studio' && (
+                <div className="pointer-events-none absolute left-4 bottom-28 z-10 inline-flex items-center gap-1.5 rounded-full bg-[#171210]/85 backdrop-blur-md px-3 py-1 text-[11px] text-[#F7F1EE] border border-white/15">
+                  <Ruler className="w-3.5 h-3.5 text-[#9ABA7E]" />
+                  <span>
+                    {sceneMode === 'table'
+                      ? 'Масштаб на столе: высота ~42 см · диаметр ~35 см'
+                      : 'В интерьере гостиной: акцентная композиция ~45 см'}
+                  </span>
+                </div>
+              )}
 
               {/* Subtle palette editorial tint */}
               <div

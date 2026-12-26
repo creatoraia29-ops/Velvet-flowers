@@ -3,7 +3,19 @@
 import React, { useEffect, useState } from 'react';
 import Link from 'next/link';
 import { useRouter } from 'next/navigation';
-import { ArrowLeft, CreditCard, Lock, ShieldCheck, Truck, CheckCircle2, Loader2 } from 'lucide-react';
+import {
+  ArrowLeft,
+  CreditCard,
+  Lock,
+  ShieldCheck,
+  Truck,
+  CheckCircle2,
+  Loader2,
+  Sparkles,
+  Mic,
+  QrCode,
+  Square,
+} from 'lucide-react';
 import { useCart } from '@/context/CartContext';
 import { useToast } from '@/context/ToastContext';
 import { apiFetch } from '@/lib/api';
@@ -39,6 +51,38 @@ export default function CheckoutPage() {
   );
   const [deliveryTime, setDeliveryTime] = useState(() => items[0]?.deliveryTime || '14:00–16:00');
   const [cardMessage, setCardMessage] = useState(() => items[0]?.cardMessage || '');
+  const [cardTone, setCardTone] = useState<'tender' | 'romantic' | 'festive' | 'gratitude'>('tender');
+  const [generatingCard, setGeneratingCard] = useState(false);
+  const [voiceQrEnabled, setVoiceQrEnabled] = useState(false);
+  const [recordingVoice, setRecordingVoice] = useState(false);
+  const [voiceRecorded, setVoiceRecorded] = useState(false);
+
+  const handleGenerateAICard = async () => {
+    setGeneratingCard(true);
+    try {
+      const res = await apiFetch<{ text: string }>('/api/ai/postcard', {
+        method: 'POST',
+        body: JSON.stringify({ tone: cardTone, recipientName: customerName }),
+      });
+      setCardMessage(res.text);
+      showToast('AI-флорист написал поздравление для открытки');
+    } catch (err) {
+      showToast(err instanceof Error ? err.message : 'Ошибка генерации открытки', 'error');
+    } finally {
+      setGeneratingCard(false);
+    }
+  };
+
+  const handleToggleVoiceRecord = () => {
+    if (recordingVoice) {
+      setRecordingVoice(false);
+      setVoiceRecorded(true);
+      showToast('Голосовое поздравление прикреплено к QR-открытке (0:14)');
+    } else {
+      setRecordingVoice(true);
+      setVoiceRecorded(false);
+    }
+  };
 
   const [serverPricing, setServerPricing] = useState<ServerPricing | null>(null);
   const [calculating, setCalculating] = useState(false);
@@ -138,7 +182,9 @@ export default function CheckoutPage() {
           deliveryAddress,
           deliveryDate,
           deliveryTime,
-          cardMessage,
+          cardMessage: voiceQrEnabled
+            ? `${cardMessage.trim() ? `${cardMessage.trim()} ` : ''}[Голосовая QR-открытка Velvet]`
+            : cardMessage,
           source: items.some((i) => i.customConfig) ? 'BUILDER' : 'STOREFRONT',
         }),
       });
@@ -325,16 +371,146 @@ export default function CheckoutPage() {
                   </label>
                 </div>
 
-                <label className="block">
-                  <span className="text-xs font-medium text-velvet-plum">Текст открытки</span>
+                {/* 3. AI-открытка с голосом / QR-кодом */}
+                <div className="pt-4 border-t border-velvet-border space-y-4">
+                  <div className="flex flex-wrap items-center justify-between gap-2">
+                    <span className="text-xs font-semibold uppercase tracking-[0.16em] text-velvet-lavender">
+                      3. AI-открытка и голос / QR-код (бесплатно)
+                    </span>
+                    <button
+                      type="button"
+                      onClick={() => setVoiceQrEnabled((v) => !v)}
+                      className={`inline-flex items-center gap-1.5 rounded-full px-3 py-1 text-[11px] font-medium border transition-colors ${
+                        voiceQrEnabled
+                          ? 'bg-velvet-plum text-white border-transparent'
+                          : 'bg-velvet-milk border-velvet-border text-velvet-ink hover:border-velvet-lavender'
+                      }`}
+                    >
+                      <QrCode className="w-3.5 h-3.5" />
+                      <span>Голосовая QR-открытка</span>
+                    </button>
+                  </div>
+
+                  {/* Tone selector + AI Generate */}
+                  <div className="flex flex-wrap items-center gap-2">
+                    {(
+                      [
+                        { id: 'tender', label: 'Нежно' },
+                        { id: 'romantic', label: 'Романтично' },
+                        { id: 'festive', label: 'Торжественно' },
+                        { id: 'gratitude', label: 'Благодарность' },
+                      ] as const
+                    ).map((tone) => (
+                      <button
+                        key={tone.id}
+                        type="button"
+                        onClick={() => setCardTone(tone.id)}
+                        className={`rounded-full px-3 py-1 text-[11px] border transition-colors ${
+                          cardTone === tone.id
+                            ? 'bg-velvet-mist border-velvet-lavender text-velvet-ink font-medium'
+                            : 'bg-velvet-milk/60 border-velvet-border text-velvet-muted hover:text-velvet-ink'
+                        }`}
+                      >
+                        {tone.label}
+                      </button>
+                    ))}
+
+                    <button
+                      type="button"
+                      onClick={handleGenerateAICard}
+                      disabled={generatingCard}
+                      className="ml-auto inline-flex items-center gap-1.5 rounded-full bg-velvet-plum hover:bg-velvet-plum-dark text-white px-3.5 py-1.5 text-[11px] font-medium transition-colors disabled:opacity-50"
+                    >
+                      {generatingCard ? (
+                        <Loader2 className="w-3.5 h-3.5 animate-spin" />
+                      ) : (
+                        <Sparkles className="w-3.5 h-3.5" />
+                      )}
+                      <span>Сгенерировать через AI</span>
+                    </button>
+                  </div>
+
                   <textarea
-                    rows={2}
+                    rows={3}
                     value={cardMessage}
                     onChange={(e) => setCardMessage(e.target.value)}
-                    placeholder="Ваше пожелание получателю..."
-                    className="mt-1.5 w-full rounded-xl border border-velvet-border bg-velvet-milk/50 px-3.5 py-2.5 text-sm text-velvet-plum focus:outline-none focus:border-velvet-lavender resize-none"
+                    placeholder="Напишите пожелание или нажмите «Сгенерировать через AI»..."
+                    className="w-full rounded-xl border border-velvet-border bg-velvet-milk/50 px-3.5 py-2.5 text-sm text-velvet-ink focus:outline-none focus:border-velvet-lavender resize-none"
                   />
-                </label>
+
+                  {/* Voice Simulation & Live Stylized QR Postcard Preview */}
+                  {(voiceQrEnabled || cardMessage.trim().length > 0) && (
+                    <div className="rounded-2xl bg-[#FCF9F7] text-[#2A201C] border border-[#E4DAD4] p-5 flex flex-col sm:flex-row items-start sm:items-center justify-between gap-4 shadow-sm">
+                      <div className="space-y-2 flex-1">
+                        <p className="text-[10px] uppercase tracking-[0.26em] text-[#7E5E4C] font-semibold">
+                          Velvet · Каллиграфическая открытка
+                        </p>
+                        <p className="font-serif italic text-base leading-relaxed text-[#2A201C]">
+                          «{cardMessage.trim() || 'Для особенного момента и тёплых эмоций…'}»
+                        </p>
+
+                        {voiceQrEnabled && (
+                          <div className="pt-2 flex flex-wrap items-center gap-2.5">
+                            <button
+                              type="button"
+                              onClick={handleToggleVoiceRecord}
+                              className={`inline-flex items-center gap-1.5 rounded-full px-3.5 py-1.5 text-[11px] font-medium transition-colors ${
+                                recordingVoice
+                                  ? 'bg-rose-600 text-white animate-pulse'
+                                  : 'bg-[#7E5E4C] text-white hover:bg-[#654A3B]'
+                              }`}
+                            >
+                              {recordingVoice ? (
+                                <>
+                                  <Square className="w-3 h-3" />
+                                  Остановить запись…
+                                </>
+                              ) : (
+                                <>
+                                  <Mic className="w-3 h-3" />
+                                  {voiceRecorded ? 'Перезаписать голос (0:14)' : 'Записать голосовую открытку'}
+                                </>
+                              )}
+                            </button>
+                            {voiceRecorded && (
+                              <span className="text-[11px] text-[#6D9452] font-medium">
+                                ✓ Голос привязан к QR-коду
+                              </span>
+                            )}
+                          </div>
+                        )}
+                      </div>
+
+                      {voiceQrEnabled && (
+                        <div className="shrink-0 flex flex-col items-center gap-1.5 p-2.5 rounded-xl bg-white border border-[#E4DAD4]">
+                          {/* Stylized SVG QR Code */}
+                          <svg width="64" height="64" viewBox="0 0 64 64" fill="none" aria-label="QR голосовой открытки">
+                            <rect x="4" y="4" width="18" height="18" rx="3" stroke="#2A201C" strokeWidth="3.5" />
+                            <rect x="10" y="10" width="6" height="6" rx="1" fill="#7E5E4C" />
+                            <rect x="42" y="4" width="18" height="18" rx="3" stroke="#2A201C" strokeWidth="3.5" />
+                            <rect x="48" y="10" width="6" height="6" rx="1" fill="#6D9452" />
+                            <rect x="4" y="42" width="18" height="18" rx="3" stroke="#2A201C" strokeWidth="3.5" />
+                            <rect x="10" y="48" width="6" height="6" rx="1" fill="#C07B90" />
+                            <rect x="28" y="8" width="5" height="5" fill="#2A201C" />
+                            <rect x="28" y="18" width="5" height="9" fill="#2A201C" />
+                            <rect x="8" y="28" width="10" height="5" fill="#2A201C" />
+                            <rect x="24" y="30" width="12" height="5" fill="#7E5E4C" />
+                            <rect x="42" y="28" width="6" height="6" fill="#2A201C" />
+                            <rect x="52" y="30" width="8" height="5" fill="#2A201C" />
+                            <rect x="28" y="42" width="6" height="6" fill="#2A201C" />
+                            <rect x="38" y="42" width="8" height="5" fill="#6D9452" />
+                            <rect x="50" y="42" width="10" height="6" fill="#2A201C" />
+                            <rect x="30" y="52" width="12" height="6" fill="#2A201C" />
+                            <rect x="46" y="52" width="12" height="6" fill="#C07B90" />
+                          </svg>
+                          <span className="text-[9px] uppercase tracking-[0.16em] text-[#766760]">
+                            Scan Voice
+                          </span>
+                        </div>
+                      )}
+                    </div>
+                  )}
+                </div>
               </div>
             </div>
 

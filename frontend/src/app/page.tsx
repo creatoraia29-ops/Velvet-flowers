@@ -5,10 +5,13 @@ import Link from 'next/link';
 import { motion } from 'framer-motion';
 import { Sparkles, Truck, ShieldCheck, Flower2 } from 'lucide-react';
 import { Preloader } from '@/components/ui/Preloader';
+import { AmbientParticles } from '@/components/three/AmbientParticles';
 import { Header } from '@/components/storefront/Header';
 import { HeroSection } from '@/components/storefront/HeroSection';
 import { CatalogSection } from '@/components/storefront/CatalogSection';
+import { MoodToBouquetSection } from '@/components/storefront/MoodToBouquetSection';
 import { BuilderSection } from '@/components/storefront/BuilderSection';
+import { FlowerEncyclopedia } from '@/components/storefront/FlowerEncyclopedia';
 import { usePreferences } from '@/context/PreferencesContext';
 
 export default function HomePage() {
@@ -17,15 +20,18 @@ export default function HomePage() {
   return (
     <div className="relative min-h-screen bg-white overflow-x-hidden">
       <Preloader />
+      <AmbientParticles />
       <Header />
 
       <main>
         <HeroSection />
         <CatalogSection />
+        <MoodToBouquetSection />
         <BuilderSection />
+        <FlowerEncyclopedia />
 
         {/* Atelier Philosophy */}
-        <section id="atelier" className="py-20 md:py-28 lg:py-32 bg-velvet-milk relative z-10">
+        <section id="atelier" className="py-20 md:py-28 lg:py-32 relative z-10">
           <div className="max-w-7xl mx-auto px-6 md:px-10 lg:px-12">
             <motion.div
               initial={{ opacity: 0, y: 18 }}
@@ -96,6 +102,9 @@ export default function HomePage() {
           <div className="flex flex-wrap items-center gap-7 text-xs text-velvet-muted">
             <a href="#catalog" className="hover:text-velvet-ink transition-colors">
               {t('navCollection')}
+            </a>
+            <a href="#mood-ai" className="hover:text-velvet-ink transition-colors">
+              Mood AI
             </a>
             <a href="#builder" className="hover:text-velvet-ink transition-colors">
               {t('navBuilder')}

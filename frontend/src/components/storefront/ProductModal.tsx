@@ -2,7 +2,17 @@
 
 import React, { useEffect, useState } from 'react';
 import { AnimatePresence, motion } from 'framer-motion';
-import { X, ShoppingBag, Calendar, Clock, MessageSquareHeart, Check } from 'lucide-react';
+import {
+  X,
+  ShoppingBag,
+  Calendar,
+  Clock,
+  MessageSquareHeart,
+  Check,
+  Leaf,
+  ChevronDown,
+  Ruler,
+} from 'lucide-react';
 import { calcDisplaySizePrice, formatRub, type Bouquet, type BouquetSize } from '@/lib/types';
 import { useCart } from '@/context/CartContext';
 import { useToast } from '@/context/ToastContext';
@@ -18,6 +28,8 @@ const TIME_SLOTS = ['10:00–12:00', '12:00–14:00', '14:00–16:00', '16:00–
 
 export function ProductModal({ bouquet, onClose }: { bouquet: Bouquet | null; onClose: () => void }) {
   const [size, setSize] = useState<BouquetSize>('M');
+  const [sceneMode, setSceneMode] = useState<'studio' | 'table' | 'interior'>('studio');
+  const [careOpen, setCareOpen] = useState(false);
   const [cardMessage, setCardMessage] = useState('');
   const [deliveryDate, setDeliveryDate] = useState(() => new Date().toISOString().slice(0, 10));
   const [deliveryTime, setDeliveryTime] = useState('14:00–16:00');
@@ -84,26 +96,97 @@ export function ProductModal({ bouquet, onClose }: { bouquet: Bouquet | null; on
             <X className="w-4 h-4" />
           </button>
 
-          {/* Left Image */}
-          <div className="md:col-span-5 bg-velvet-milk flex items-center justify-center p-6">
-            <img
-              src={bouquet.imageUrl}
-              alt={bouquet.name}
-              onError={(e) => {
-                e.currentTarget.src = '/images/bouquets/lavande-royale.jpg';
-              }}
-              className="w-full aspect-[4/5] max-h-[440px] object-cover rounded-2xl"
-            />
+          {/* Left Image with Scene/Scale Switcher */}
+          <div className="md:col-span-5 bg-velvet-milk flex flex-col justify-between p-5 gap-3">
+            <div className="inline-flex items-center self-center rounded-full bg-white/90 border border-velvet-border p-0.5 text-[11px] font-medium">
+              {(
+                [
+                  { id: 'studio', label: 'Студия' },
+                  { id: 'table', label: 'На столе' },
+                  { id: 'interior', label: 'В интерьере' },
+                ] as const
+              ).map((s) => (
+                <button
+                  key={s.id}
+                  type="button"
+                  onClick={() => setSceneMode(s.id)}
+                  className={`px-3 py-1 rounded-full transition-colors ${
+                    sceneMode === s.id
+                      ? 'bg-velvet-plum text-white'
+                      : 'text-velvet-muted hover:text-velvet-ink'
+                  }`}
+                >
+                  {s.label}
+                </button>
+              ))}
+            </div>
+
+            <div
+              className={`relative flex-1 flex items-center justify-center rounded-2xl overflow-hidden transition-all duration-500 ${
+                sceneMode === 'table'
+                  ? 'bg-gradient-to-b from-[#2A221E] via-[#3A2E28] to-[#524036] p-6'
+                  : sceneMode === 'interior'
+                    ? 'bg-gradient-to-b from-[#232821] via-[#2C2623] to-[#1D1816] p-10'
+                    : ''
+              }`}
+            >
+              <img
+                src={bouquet.imageUrl}
+                alt={bouquet.name}
+                onError={(e) => {
+                  e.currentTarget.src = '/images/bouquets/lavande-royale.jpg';
+                }}
+                className="w-full aspect-[4/5] max-h-[400px] object-cover rounded-2xl shadow-lg transition-transform duration-500"
+              />
+              {sceneMode !== 'studio' && (
+                <span className="absolute bottom-3 left-3 inline-flex items-center gap-1 rounded-full bg-[#171210]/85 px-2.5 py-1 text-[10px] text-[#F7F1EE] border border-white/15">
+                  <Ruler className="w-3 h-3 text-[#9ABA7E]" />
+                  {size === 'S' ? '~32 см' : size === 'L' ? '~52 см' : '~42 см'}
+                </span>
+              )}
+            </div>
           </div>
 
           {/* Right details — single clean scroll container */}
           <div className="md:col-span-7 p-6 sm:p-8 overflow-y-auto flex flex-col gap-5">
             <div>
-              <p className="tabular-nums text-[11px] uppercase tracking-[0.24em] text-velvet-lavender mb-1.5">
-                В наличии: {bouquet.stock} шт.
-              </p>
+              {/* Freshness Tracker Badge */}
+              <div className="flex flex-wrap items-center gap-2 mb-2">
+                <span className="inline-flex items-center gap-1.5 rounded-full bg-velvet-mist px-3 py-1 text-[11px] font-medium text-velvet-lavender">
+                  <span className="w-1.5 h-1.5 rounded-full bg-velvet-lavender animate-pulse" />
+                  Срезаны сегодня · Стойкость 10–14 дней
+                </span>
+                <span className="tabular-nums text-[11px] text-velvet-muted">
+                  В наличии: {bouquet.stock} шт.
+                </span>
+              </div>
               <h3 className="font-serif text-3xl sm:text-4xl tracking-tight leading-[1.1] text-velvet-ink">{bouquet.name}</h3>
               <p className="text-[14px] text-velvet-muted mt-2.5 leading-relaxed max-w-xl">{bouquet.description}</p>
+            </div>
+
+            {/* Expandable Care Checklist */}
+            <div className="rounded-2xl bg-velvet-milk border border-velvet-border/80 overflow-hidden">
+              <button
+                type="button"
+                onClick={() => setCareOpen((v) => !v)}
+                className="w-full px-4 py-3 flex items-center justify-between text-xs font-medium text-velvet-ink hover:bg-velvet-mist/30 transition-colors"
+              >
+                <span className="inline-flex items-center gap-2">
+                  <Leaf className="w-3.5 h-3.5 text-velvet-lavender" />
+                  Мини-чек-лист по уходу за букетом
+                </span>
+                <ChevronDown
+                  className={`w-4 h-4 text-velvet-muted transition-transform ${careOpen ? 'rotate-180' : ''}`}
+                />
+              </button>
+              {careOpen && (
+                <ul className="px-4 pb-3.5 pt-1 space-y-1.5 text-xs text-velvet-muted border-t border-velvet-border/60">
+                  <li>• Подрежьте стебли под углом 45° острым секатором перед постановкой в воду.</li>
+                  <li>• Меняйте прохладную воду каждые 2 дня и добавьте подкормку Chrysal из комплекта.</li>
+                  <li>• Держите вдали от прямых солнечных лучей, сквозняков и спелых фруктов.</li>
+                  <li>• Опрыскивайте внешние лепестки роз и гортензий утром мягкой водой.</li>
+                </ul>
+              )}
             </div>
 
             {/* Composition */}
