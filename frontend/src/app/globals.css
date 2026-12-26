@@ -169,7 +169,7 @@ select option {
 }
 
 .velvet-leaflet-map .leaflet-tile-pane {
-  filter: sepia(12%) saturate(90%) brightness(102%) hue-rotate(-10deg);
+  filter: grayscale(78%) sepia(18%) saturate(110%) brightness(106%) contrast(90%) hue-rotate(-16deg);
 }
 
 [data-theme='dark'] .velvet-leaflet-map .leaflet-tile-pane {
