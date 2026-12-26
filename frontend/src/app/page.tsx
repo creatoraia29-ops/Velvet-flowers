@@ -2,11 +2,13 @@
 
 import React from 'react';
 import Link from 'next/link';
+import { ShieldCheck } from 'lucide-react';
 import { Header } from '@/components/storefront/Header';
 import { HeroSection } from '@/components/storefront/HeroSection';
 import { CatalogSection } from '@/components/storefront/CatalogSection';
 import { BoutiquesSection } from '@/components/storefront/BoutiquesSection';
 import { usePreferences } from '@/context/PreferencesContext';
+import { clearAdminToken } from '@/lib/api';
 
 export default function HomePage() {
   const { t, lang } = usePreferences();
@@ -40,8 +42,16 @@ export default function HomePage() {
             </Link>
           </div>
 
-          <div className="flex items-center md:justify-self-end text-xs">
-            <span className="text-velvet-muted/85">© 2026 Velvet · Tashkent</span>
+          <div className="flex items-center md:justify-self-end gap-5 text-xs">
+            <Link
+              href="/admin/login"
+              onClick={() => clearAdminToken()}
+              className="inline-flex items-center gap-1.5 text-velvet-plum font-medium hover:text-velvet-plum-dark transition-colors"
+            >
+              <ShieldCheck className="w-3.5 h-3.5" />
+              {t('footerAdmin')}
+            </Link>
+            <span className="text-velvet-muted/85">© 2026 Velvet</span>
           </div>
         </div>
       </footer>

@@ -12,7 +12,7 @@ import {
   RefreshCw,
   ArrowLeft,
 } from 'lucide-react';
-import { apiFetch } from '@/lib/api';
+import { apiFetch, clearAdminToken } from '@/lib/api';
 import type { AgentLogRecord, Bouquet, OrderRecord } from '@/lib/types';
 import { AnalyticsTab, type AnalyticsData } from '@/components/admin/AnalyticsTab';
 import { OrdersTab } from '@/components/admin/OrdersTab';
@@ -54,7 +54,7 @@ export default function AdminDashboardPage() {
       setIntegrations(lData.integrations);
       setLoading(false);
     } catch {
-      window.localStorage.removeItem('velvet_admin_token');
+      clearAdminToken();
       router.replace('/admin/login');
     } finally {
       setRefreshing(false);
@@ -63,10 +63,14 @@ export default function AdminDashboardPage() {
 
   useEffect(() => {
     loadAll();
+    // Require re-authentication whenever leaving the admin panel
+    return () => {
+      clearAdminToken();
+    };
   }, [loadAll]);
 
   const handleLogout = () => {
-    window.localStorage.removeItem('velvet_admin_token');
+    clearAdminToken();
     router.push('/admin/login');
   };
 

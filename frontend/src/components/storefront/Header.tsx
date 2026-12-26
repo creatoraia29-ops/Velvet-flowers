@@ -3,9 +3,10 @@
 import React, { useState } from 'react';
 import Link from 'next/link';
 import { AnimatePresence, motion } from 'framer-motion';
-import { ShoppingBag, Sparkles, Moon, Sun, Menu, X } from 'lucide-react';
+import { ShoppingBag, Sparkles, ShieldCheck, Moon, Sun, Menu, X } from 'lucide-react';
 import { useCart } from '@/context/CartContext';
 import { usePreferences } from '@/context/PreferencesContext';
+import { clearAdminToken } from '@/lib/api';
 
 export function Header() {
   const { totalCount, openCart, openChat } = useCart();
@@ -106,6 +107,16 @@ export function Header() {
             <span className="relative z-10">{t('aiFlorist')}</span>
           </button>
 
+          <Link
+            href="/admin/login"
+            onClick={() => clearAdminToken()}
+            title={t('adminTooltip')}
+            className="hidden sm:inline-flex items-center justify-center w-9 h-9 rounded-full bg-velvet-milk border border-velvet-border hover:border-velvet-plum text-velvet-muted hover:text-velvet-plum transition-colors"
+            aria-label={t('adminTooltip')}
+          >
+            <ShieldCheck className="w-4 h-4" />
+          </Link>
+
           <button
             type="button"
             onClick={openCart}
@@ -150,11 +161,22 @@ export function Header() {
                     setMobileOpen(false);
                     openChat();
                   }}
-                  className="w-full inline-flex items-center justify-center gap-1.5 rounded-full bg-velvet-milk border border-velvet-border py-2.5 text-xs font-medium text-velvet-ink"
+                  className="flex-1 inline-flex items-center justify-center gap-1.5 rounded-full bg-velvet-milk border border-velvet-border py-2.5 text-xs font-medium text-velvet-ink"
                 >
                   <Sparkles className="w-3.5 h-3.5 text-velvet-plum" />
                   {t('aiFlorist')}
                 </button>
+                <Link
+                  href="/admin/login"
+                  onClick={() => {
+                    clearAdminToken();
+                    setMobileOpen(false);
+                  }}
+                  className="flex-1 inline-flex items-center justify-center gap-1.5 rounded-full bg-velvet-milk border border-velvet-border py-2.5 text-xs font-medium text-velvet-ink"
+                >
+                  <ShieldCheck className="w-3.5 h-3.5 text-velvet-plum" />
+                  {t('footerAdmin')}
+                </Link>
               </div>
             </div>
           </motion.nav>

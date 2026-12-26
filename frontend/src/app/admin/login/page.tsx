@@ -1,10 +1,10 @@
 'use client';
 
-import React, { useState } from 'react';
+import React, { useEffect, useState } from 'react';
 import Link from 'next/link';
 import { useRouter } from 'next/navigation';
 import { ShieldCheck, Lock, KeyRound, ArrowLeft, Loader2 } from 'lucide-react';
-import { apiFetch } from '@/lib/api';
+import { apiFetch, clearAdminToken, setAdminToken } from '@/lib/api';
 import { useToast } from '@/context/ToastContext';
 
 export default function AdminLoginPage() {
@@ -15,6 +15,11 @@ export default function AdminLoginPage() {
   const [accessKey, setAccessKey] = useState('');
   const [loading, setLoading] = useState(false);
 
+  // Always wipe any prior session when opening the login screen
+  useEffect(() => {
+    clearAdminToken();
+  }, []);
+
   const handleLogin = async (e: React.FormEvent) => {
     e.preventDefault();
     setLoading(true);
@@ -23,7 +28,7 @@ export default function AdminLoginPage() {
         method: 'POST',
         body: JSON.stringify({ email: email.trim(), password, accessKey: accessKey.trim() }),
       });
-      window.localStorage.setItem('velvet_admin_token', res.token);
+      setAdminToken(res.token);
       showToast(`Добро пожаловать, ${res.user.name}`);
       router.push('/admin');
     } catch (err) {

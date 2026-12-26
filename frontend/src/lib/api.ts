@@ -1,9 +1,28 @@
 // Same-origin by default so the entire fullstack app (Frontend + API + MCP) deploys cleanly on Vercel
 export const API_URL = process.env.NEXT_PUBLIC_API_URL || '';
 
+// Strictly in-memory admin token: never persisted to localStorage/sessionStorage,
+// so reloading or re-entering /admin always requires fresh authentication.
+let memoryAdminToken: string | null = null;
+
+export function setAdminToken(token: string | null) {
+  memoryAdminToken = token;
+  if (typeof window !== 'undefined') {
+    window.localStorage.removeItem('velvet_admin_token');
+    window.sessionStorage.removeItem('velvet_admin_token');
+  }
+}
+
+export function clearAdminToken() {
+  setAdminToken(null);
+}
+
+export function getAdminToken(): string | null {
+  return memoryAdminToken;
+}
+
 export async function apiFetch<T>(path: string, options: RequestInit = {}): Promise<T> {
-  const token =
-    typeof window !== 'undefined' ? window.localStorage.getItem('velvet_admin_token') : null;
+  const token = memoryAdminToken;
 
   const headers: Record<string, string> = {
     'Content-Type': 'application/json',
