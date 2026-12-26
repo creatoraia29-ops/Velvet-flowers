@@ -260,7 +260,7 @@ export default function CheckoutPage() {
           <div className="glass-card rounded-3xl p-12 text-center">
             <p className="font-serif text-2xl text-velvet-plum">Ваша корзина пуста</p>
             <p className="text-sm text-velvet-muted mt-2 mb-6">
-              Добавьте букет из каталога или 3D-конструктора, чтобы перейти к оплате.
+              Добавьте букет из коллекции, чтобы перейти к оформлению и оплате.
             </p>
             <Link
               href="/#catalog"

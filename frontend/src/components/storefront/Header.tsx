@@ -14,14 +14,11 @@ export function Header() {
 
   const navLinks = [
     { href: '/#catalog', label: t('navCollection') },
-    { href: '/#mood-ai', label: 'Mood AI' },
-    { href: '/#builder', label: t('navBuilder') },
-    { href: '/#encyclopedia', label: lang === 'uz' ? 'Ma’nolar' : 'Смыслы' },
-    { href: '/#atelier', label: t('navAtelier') },
+    { href: '/checkout', label: t('footerCheckout') },
   ];
 
   return (
-    <header className="sticky top-0 z-50 w-full bg-white/80 backdrop-blur-md border-b border-velvet-border/80">
+    <header className="sticky top-0 z-50 w-full bg-white/90 backdrop-blur-md border-b border-velvet-border">
       <div className="max-w-7xl mx-auto px-6 md:px-10 lg:px-12 h-[72px] flex items-center justify-between gap-4">
         {/* Left: Brand */}
         <div className="flex items-center gap-2 shrink-0">
@@ -35,7 +32,7 @@ export function Header() {
           </button>
 
           <Link href="/" className="inline-flex items-center gap-3 group whitespace-nowrap">
-            <span className="font-serif text-[30px] font-medium tracking-[0.06em] text-velvet-ink group-hover:text-velvet-lavender transition-colors leading-none">
+            <span className="font-serif text-[30px] font-medium tracking-[0.06em] text-velvet-ink group-hover:text-velvet-plum transition-colors leading-none">
               Velvet
             </span>
             <span className="hidden xl:inline-block h-3.5 w-[1px] bg-velvet-border" />
@@ -45,10 +42,10 @@ export function Header() {
           </Link>
         </div>
 
-        {/* Center: Navigation (strictly single-line on desktop) */}
+        {/* Center: Clean Minimal Navigation */}
         <nav
           aria-label="Основная навигация"
-          className="hidden lg:flex items-center justify-center gap-6 text-[13.5px] text-velvet-muted whitespace-nowrap"
+          className="hidden lg:flex items-center justify-center gap-8 text-[14px] text-velvet-muted whitespace-nowrap"
         >
           {navLinks.map((link) => (
             <a key={link.href} href={link.href} className="hover:text-velvet-ink transition-colors">
@@ -93,7 +90,7 @@ export function Header() {
             onClick={toggleTheme}
             title={theme === 'dark' ? 'Светлая тема' : 'Тёмная тема'}
             aria-label={theme === 'dark' ? 'Включить светлую тему' : 'Включить тёмную тему'}
-            className="inline-flex items-center justify-center w-9 h-9 rounded-full bg-velvet-milk border border-velvet-border hover:border-velvet-lavender/70 text-velvet-lavender hover:text-velvet-ink transition-colors"
+            className="inline-flex items-center justify-center w-9 h-9 rounded-full bg-velvet-milk border border-velvet-border hover:border-velvet-plum text-velvet-muted hover:text-velvet-plum transition-colors"
           >
             {theme === 'dark' ? <Sun className="w-4 h-4" /> : <Moon className="w-4 h-4" />}
           </button>
@@ -101,16 +98,16 @@ export function Header() {
           <button
             type="button"
             onClick={() => openChat()}
-            className="hidden md:inline-flex items-center gap-1.5 rounded-full bg-velvet-milk border border-velvet-border hover:border-velvet-lavender/70 px-3.5 py-2 text-xs font-medium text-velvet-ink transition-colors"
+            className="hidden md:inline-flex items-center gap-1.5 rounded-full bg-velvet-milk border border-velvet-border hover:border-velvet-plum px-3.5 py-2 text-xs font-medium text-velvet-ink transition-colors"
           >
-            <Sparkles className="w-3.5 h-3.5 text-velvet-lavender" />
+            <Sparkles className="w-3.5 h-3.5 text-velvet-plum" />
             <span>{t('aiFlorist')}</span>
           </button>
 
           <Link
             href="/admin"
             title={t('adminTooltip')}
-            className="hidden sm:inline-flex items-center justify-center w-9 h-9 rounded-full bg-velvet-milk border border-velvet-border hover:border-velvet-lavender/70 text-velvet-muted hover:text-velvet-lavender transition-colors"
+            className="hidden sm:inline-flex items-center justify-center w-9 h-9 rounded-full bg-velvet-milk border border-velvet-border hover:border-velvet-plum text-velvet-muted hover:text-velvet-plum transition-colors"
             aria-label={t('adminTooltip')}
           >
             <ShieldCheck className="w-4 h-4" />
@@ -119,7 +116,7 @@ export function Header() {
           <button
             type="button"
             onClick={openCart}
-            className="relative inline-flex items-center gap-2 rounded-full bg-velvet-plum hover:bg-velvet-plum-dark text-white px-3.5 sm:px-4 py-2 text-xs font-medium transition-colors shadow-velvet"
+            className="relative inline-flex items-center gap-2 rounded-full bg-velvet-plum hover:bg-velvet-plum-dark text-white px-3.5 sm:px-4 py-2 text-xs font-medium transition-colors"
             aria-label={t('cart')}
           >
             <ShoppingBag className="w-4 h-4" />
@@ -162,7 +159,7 @@ export function Header() {
                   }}
                   className="flex-1 inline-flex items-center justify-center gap-1.5 rounded-full bg-velvet-milk border border-velvet-border py-2.5 text-xs font-medium text-velvet-ink"
                 >
-                  <Sparkles className="w-3.5 h-3.5 text-velvet-lavender" />
+                  <Sparkles className="w-3.5 h-3.5 text-velvet-plum" />
                   {t('aiFlorist')}
                 </button>
                 <Link
@@ -170,7 +167,7 @@ export function Header() {
                   onClick={() => setMobileOpen(false)}
                   className="flex-1 inline-flex items-center justify-center gap-1.5 rounded-full bg-velvet-milk border border-velvet-border py-2.5 text-xs font-medium text-velvet-ink"
                 >
-                  <ShieldCheck className="w-3.5 h-3.5 text-velvet-lavender" />
+                  <ShieldCheck className="w-3.5 h-3.5 text-velvet-plum" />
                   {t('footerAdmin')}
                 </Link>
               </div>

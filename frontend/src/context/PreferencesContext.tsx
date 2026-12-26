@@ -17,12 +17,12 @@ interface PreferencesContextValue {
 
 const PreferencesContext = createContext<PreferencesContextValue | null>(null);
 
-const THEME_KEY = 'velvet_theme_v1';
+const THEME_KEY = 'velvet_theme_v2';
 const LANG_KEY = 'velvet_lang_v1';
 
 export function PreferencesProvider({ children }: { children: React.ReactNode }) {
-  // Default to the richer, darker Velvet Nocturne luxury theme
-  const [theme, setThemeState] = useState<ThemeMode>('dark');
+  // Default to clean Light Velvet Lavender (#FAF8FC / #FFFFFF / #7E5FA6)
+  const [theme, setThemeState] = useState<ThemeMode>('light');
   const [lang, setLangState] = useState<Lang>('ru');
   const [mounted, setMounted] = useState(false);
 

@@ -29,7 +29,7 @@ export const metadata: Metadata = {
 
 export default function RootLayout({ children }: { children: React.ReactNode }) {
   return (
-    <html lang="ru" data-theme="dark" className={`${cormorant.variable} ${manrope.variable}`}>
+    <html lang="ru" data-theme="light" className={`${cormorant.variable} ${manrope.variable}`}>
       <body className="font-sans antialiased min-h-screen selection:bg-velvet-mist selection:text-velvet-ink">
         <PreferencesProvider>
           <ToastProvider>

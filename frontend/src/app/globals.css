@@ -3,69 +3,76 @@
 @tailwind utilities;
 
 /* =========================================================================
-   VELVET DESIGN SYSTEM — REFINED SAGE, WARM WALNUT-BROWN & DUSTY ROSE
-   Serious Haute-Floristry Editorial Palette (Dark & Light)
+   VELVET LAVENDER — 60/30/10 QUIET LUXURY PALETTE
+   60% Background #FAF8FC | 30% Cards #FFFFFF (#EAE2F2) | 10% Accent #7E5FA6
    ========================================================================= */
 :root,
-[data-theme='dark'] {
-  --v-surface-rgb: 23 18 16;       /* #171210 — deep architectural espresso */
-  --v-bg-alt-rgb: 31 25 22;        /* #1F1916 — warm walnut surface */
-  --v-mist-rgb: 46 38 33;          /* #2E2621 — muted cocoa highlight */
-  --v-lavender-rgb: 154 186 126;   /* #9ABA7E — noble muted салатовый / sage */
-  --v-plum-rgb: 142 107 88;        /* #8E6B58 — refined warm brown */
-  --v-plum-dark-rgb: 118 86 69;    /* #765645 — deeper cocoa hover */
-  --v-ink-rgb: 247 241 238;        /* #F7F1EE — warm alabaster text */
-  --v-muted-rgb: 178 163 156;      /* #B2A39C — restrained taupe text */
-  --v-border-rgb: 56 46 41;        /* #382E29 — crisp architectural hairline */
+[data-theme='light'] {
+  --velvet-bg: #faf8fc;
+  --velvet-card: #ffffff;
+  --velvet-border: #eae2f2;
+  --velvet-accent: #7e5fa6;
+  --velvet-accent-hover: #694c8f;
+  --velvet-secondary: #d8c9eb;
+  --velvet-text: #2b2136;
+  --velvet-text-muted: #6e627a;
 
-  --v-panel-bg: rgba(23, 18, 16, 0.88);
-  --v-card-bg: #1e1815;
-  --v-hero-glow: radial-gradient(circle at 12% 10%, rgba(154, 186, 126, 0.09), transparent 44%),
-    radial-gradient(circle at 88% 18%, rgba(206, 146, 164, 0.12), transparent 42%);
-  --v-rose-grad: linear-gradient(135deg, #9aba7e 0%, #cf90a3 52%, #b58d78 100%);
-  --v-cta-grad: linear-gradient(135deg, #866350 0%, #b3788b 100%);
-  --v-shadow: 0 20px 48px -22px rgba(6, 3, 2, 0.72);
-  --v-shadow-lg: 0 30px 66px -24px rgba(6, 3, 2, 0.85);
-  --v-shadow-glass: 0 12px 30px -16px rgba(6, 3, 2, 0.6);
+  --v-surface-rgb: 255 255 255;    /* #FFFFFF — cards & elevated surfaces */
+  --v-bg-alt-rgb: 250 248 252;     /* #FAF8FC — main 60% page background */
+  --v-mist-rgb: 216 201 235;       /* #D8C9EB — secondary soft lavender */
+  --v-lavender-rgb: 126 95 166;    /* #7E5FA6 — primary accent */
+  --v-plum-rgb: 126 95 166;        /* #7E5FA6 — primary CTA button */
+  --v-plum-dark-rgb: 105 76 143;   /* #694C8F — CTA hover */
+  --v-ink-rgb: 43 33 54;           /* #2B2136 — primary text */
+  --v-muted-rgb: 110 98 122;       /* #6E627A — secondary text */
+  --v-border-rgb: 234 226 242;     /* #EAE2F2 — crisp hairline border */
+
+  --v-panel-bg: rgba(255, 255, 255, 0.88);
+  --v-card-bg: #ffffff;
+  --v-shadow: 0 14px 36px -20px rgba(43, 33, 54, 0.12);
+  --v-shadow-lg: 0 24px 54px -22px rgba(43, 33, 54, 0.16);
+  --v-shadow-glass: 0 8px 24px -14px rgba(43, 33, 54, 0.08);
 }
 
-[data-theme='light'] {
-  --v-surface-rgb: 252 249 247;    /* #FCF9F7 — quiet warm porcelain */
-  --v-bg-alt-rgb: 244 247 240;     /* #F4F7F0 — subtle sage-salatovy linen */
-  --v-mist-rgb: 232 238 224;       /* #E8EEE0 — restrained sage pill */
-  --v-lavender-rgb: 109 148 82;    /* #6D9452 — architectural botanical sage */
-  --v-plum-rgb: 126 94 76;         /* #7E5E4C — noble soft warm brown */
-  --v-plum-dark-rgb: 101 74 59;    /* #654A3B — deep walnut hover */
-  --v-ink-rgb: 42 32 28;           /* #2A201C — serious dark espresso ink */
-  --v-muted-rgb: 118 103 96;       /* #766760 — muted taupe */
-  --v-border-rgb: 228 218 212;     /* #E4DAD4 — refined hairline */
+[data-theme='dark'] {
+  --velvet-bg: #15111c;
+  --velvet-card: #1e1828;
+  --velvet-border: #322942;
+  --velvet-accent: #9b7ec4;
+  --velvet-accent-hover: #8667b3;
+  --velvet-secondary: #392e4d;
+  --velvet-text: #f6f2fa;
+  --velvet-text-muted: #aba0b8;
 
-  --v-panel-bg: rgba(252, 249, 247, 0.9);
-  --v-card-bg: #ffffff;
-  --v-hero-glow: radial-gradient(circle at 12% 10%, rgba(154, 186, 126, 0.14), transparent 44%),
-    radial-gradient(circle at 88% 18%, rgba(218, 162, 178, 0.2), transparent 44%);
-  --v-rose-grad: linear-gradient(135deg, #6d9452 0%, #c07b90 54%, #7e5e4c 100%);
-  --v-cta-grad: linear-gradient(135deg, #7e5e4c 0%, #b47789 100%);
-  --v-shadow: 0 18px 46px -22px rgba(96, 70, 56, 0.14);
-  --v-shadow-lg: 0 26px 60px -22px rgba(96, 70, 56, 0.19);
-  --v-shadow-glass: 0 10px 26px -14px rgba(96, 70, 56, 0.1);
+  --v-surface-rgb: 30 24 40;       /* #1E1828 */
+  --v-bg-alt-rgb: 21 17 28;        /* #15111C */
+  --v-mist-rgb: 57 46 77;          /* #392E4D */
+  --v-lavender-rgb: 184 159 220;   /* #B89FDC */
+  --v-plum-rgb: 126 95 166;        /* #7E5FA6 */
+  --v-plum-dark-rgb: 105 76 143;   /* #694C8F */
+  --v-ink-rgb: 246 242 250;        /* #F6F2FA */
+  --v-muted-rgb: 171 160 184;      /* #ABA0B8 */
+  --v-border-rgb: 50 41 66;        /* #322942 */
+
+  --v-panel-bg: rgba(21, 17, 28, 0.88);
+  --v-card-bg: #1e1828;
+  --v-shadow: 0 18px 44px -20px rgba(4, 2, 10, 0.65);
+  --v-shadow-lg: 0 28px 64px -22px rgba(4, 2, 10, 0.8);
+  --v-shadow-glass: 0 10px 28px -14px rgba(4, 2, 10, 0.52);
 }
 
 html {
   scroll-behavior: smooth;
-  background-color: rgb(var(--v-surface-rgb));
-  color: rgb(var(--v-ink-rgb));
-  transition: background-color 0.25s ease, color 0.25s ease;
+  background-color: var(--velvet-bg);
+  color: var(--velvet-text);
+  transition: background-color 0.2s ease, color 0.2s ease;
 }
 
 body {
-  background-color: rgb(var(--v-surface-rgb));
-  background-image: var(--v-hero-glow);
-  background-attachment: fixed;
-  color: rgb(var(--v-ink-rgb));
+  background-color: var(--velvet-bg);
+  color: var(--velvet-text);
   font-size: 15px;
-  line-height: 1.68;
-  letter-spacing: 0.004em;
+  line-height: 1.65;
   overflow-x: hidden;
   -webkit-font-smoothing: antialiased;
   -moz-osx-font-smoothing: grayscale;
@@ -84,43 +91,24 @@ p {
   text-wrap: pretty;
 }
 
-.velvet-rose-text {
-  background: var(--v-rose-grad);
-  -webkit-background-clip: text;
-  background-clip: text;
-  color: transparent;
-}
-
-.velvet-rose-surface {
-  background: linear-gradient(
-    145deg,
-    rgba(154, 186, 126, 0.12) 0%,
-    rgba(207, 144, 163, 0.16) 55%,
-    rgba(142, 107, 88, 0.14) 100%
-  );
-}
-
+/* Adapt bg-white cleanly in dark theme */
 [data-theme='dark'] .bg-white {
-  background-color: rgb(var(--v-surface-rgb));
+  background-color: var(--velvet-card);
 }
 [data-theme='dark'] .bg-white\/95 {
-  background-color: rgba(23, 18, 16, 0.96);
+  background-color: rgba(30, 24, 40, 0.96);
 }
 [data-theme='dark'] .bg-white\/90 {
-  background-color: rgba(31, 25, 22, 0.92);
+  background-color: rgba(30, 24, 40, 0.92);
 }
 [data-theme='dark'] .bg-white\/85 {
-  background-color: rgba(27, 21, 19, 0.88);
+  background-color: rgba(30, 24, 40, 0.88);
 }
 [data-theme='dark'] .bg-white\/80 {
-  background-color: rgba(23, 18, 16, 0.86);
+  background-color: rgba(21, 17, 28, 0.88);
 }
 [data-theme='dark'] .hover\:bg-white:hover {
   background-color: rgb(var(--v-mist-rgb));
-}
-
-.bg-velvet-plum {
-  background-image: var(--v-cta-grad);
 }
 
 .velvet-container {
@@ -129,21 +117,21 @@ p {
 
 .glass-panel {
   background: var(--v-panel-bg);
-  backdrop-filter: blur(18px);
-  -webkit-backdrop-filter: blur(18px);
-  border: 1px solid rgb(var(--v-border-rgb));
+  backdrop-filter: blur(14px);
+  -webkit-backdrop-filter: blur(14px);
+  border: 1px solid var(--velvet-border);
   box-shadow: var(--v-shadow-glass);
 }
 
 .glass-card {
   background: var(--v-card-bg);
-  border: 1px solid rgb(var(--v-border-rgb));
+  border: 1px solid var(--velvet-border);
   box-shadow: var(--v-shadow);
 }
 
 select option {
-  background-color: rgb(var(--v-surface-rgb));
-  color: rgb(var(--v-ink-rgb));
+  background-color: var(--velvet-card);
+  color: var(--velvet-text);
 }
 
 ::-webkit-scrollbar {
@@ -151,14 +139,14 @@ select option {
   height: 7px;
 }
 ::-webkit-scrollbar-track {
-  background: rgb(var(--v-bg-alt-rgb));
+  background: var(--velvet-bg);
 }
 ::-webkit-scrollbar-thumb {
-  background: rgb(var(--v-border-rgb));
+  background: var(--velvet-secondary);
   border-radius: 999px;
 }
 ::-webkit-scrollbar-thumb:hover {
-  background: rgb(var(--v-lavender-rgb));
+  background: var(--velvet-accent);
 }
 
 @media (prefers-reduced-motion: reduce) {
