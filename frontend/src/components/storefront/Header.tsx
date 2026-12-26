@@ -99,7 +99,7 @@ export function Header() {
           <button
             type="button"
             onClick={() => openChat()}
-            className="group velvet-ai-btn hidden md:inline-flex items-center gap-1.5 rounded-full bg-velvet-milk border border-velvet-border hover:border-velvet-plum px-3.5 py-2 text-xs font-medium text-velvet-ink"
+            className="group relative velvet-ai-btn hidden md:inline-flex items-center gap-1.5 rounded-full bg-velvet-milk border border-velvet-border hover:border-velvet-plum px-3.5 py-2 text-xs font-medium text-velvet-ink"
           >
             <span aria-hidden="true" className="velvet-ai-sheen" />
             <Sparkles className="relative z-10 w-3.5 h-3.5 text-velvet-plum transition-transform duration-300 ease-out group-hover:rotate-[22deg] group-hover:scale-110" />

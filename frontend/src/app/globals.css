@@ -381,7 +381,6 @@ select option {
 
 /* Thematic AI-Florist Hover: soft floral aura + silk sheen + rising petals */
 .velvet-ai-btn {
-  position: relative;
   transition:
     transform 0.22s cubic-bezier(0.22, 1, 0.36, 1),
     background-color 0.22s ease,

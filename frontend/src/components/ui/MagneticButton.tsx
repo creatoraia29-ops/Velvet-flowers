@@ -62,10 +62,10 @@ export function MagneticButton({
 
   const variantCls =
     variant === 'primary'
-      ? 'bg-velvet-plum text-white hover:bg-velvet-plum-dark shadow-velvet'
+      ? 'bg-velvet-plum text-white border border-transparent hover:bg-velvet-plum-dark shadow-velvet'
       : variant === 'secondary'
         ? 'bg-white/85 text-velvet-ink border border-velvet-border hover:border-velvet-plum backdrop-blur-md'
-        : 'text-velvet-ink hover:bg-velvet-mist/40';
+        : 'text-velvet-ink border border-transparent hover:bg-velvet-mist/40';
 
   const sizeCls =
     size === 'sm'
