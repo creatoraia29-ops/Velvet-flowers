@@ -69,7 +69,7 @@ export function BoutiquesSection() {
   const [activeId, setActiveId] = useState<string>(TASHKENT_BOUTIQUES[0].id);
 
   return (
-    <section id="boutiques" className="py-20 md:py-28 lg:py-32 relative z-10">
+    <section id="boutiques" className="py-16 md:py-24 border-t border-velvet-border/70 relative z-10">
       <div className="max-w-7xl mx-auto px-6 md:px-10 lg:px-12">
         <motion.div
           initial={{ opacity: 0, y: 16 }}
@@ -96,9 +96,9 @@ export function BoutiquesSection() {
           </div>
         </motion.div>
 
-        <div className="grid grid-cols-1 lg:grid-cols-12 gap-6 lg:gap-8 items-start">
+        <div className="grid grid-cols-1 lg:grid-cols-12 gap-6 lg:gap-7 items-stretch">
           {/* Left: Boutique Cards */}
-          <div className="lg:col-span-5 flex flex-col gap-4">
+          <div className="lg:col-span-5 flex flex-col justify-between gap-4">
             {TASHKENT_BOUTIQUES.map((b) => {
               const isActive = b.id === activeId;
               const district = lang === 'uz' ? b.districtUz : b.districtRu;
@@ -112,7 +112,7 @@ export function BoutiquesSection() {
                   key={b.id}
                   type="button"
                   onClick={() => setActiveId(b.id)}
-                  className={`w-full text-left rounded-[22px] p-5 sm:p-6 transition-all duration-300 border backdrop-blur-md ${
+                  className={`w-full flex-1 text-left rounded-[22px] p-5 transition-all duration-300 border backdrop-blur-md flex flex-col justify-between ${
                     isActive
                       ? 'bg-white border-velvet-plum shadow-[0_12px_32px_rgba(212,114,138,0.16)] ring-1 ring-velvet-plum/20'
                       : 'bg-white/80 border-velvet-border hover:border-velvet-mist shadow-[0_12px_32px_rgba(212,114,138,0.06)] hover:bg-white'
@@ -162,8 +162,8 @@ export function BoutiquesSection() {
             })}
           </div>
 
-          {/* Right: Interactive Styled Leaflet Map */}
-          <div className="lg:col-span-7">
+          {/* Right: Interactive Styled Leaflet Map — exact height match with left cards */}
+          <div className="lg:col-span-7 flex flex-col">
             <TashkentMapCanvas
               boutiques={TASHKENT_BOUTIQUES}
               activeId={activeId}

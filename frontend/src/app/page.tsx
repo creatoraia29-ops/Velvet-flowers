@@ -23,22 +23,25 @@ export default function HomePage() {
       </main>
 
       <footer className="relative z-10 border-t border-velvet-border bg-white/80 backdrop-blur-md">
-        <div className="max-w-7xl mx-auto px-6 md:px-10 lg:px-12 py-10 flex flex-col md:flex-row items-start md:items-center justify-between gap-6">
-          <div>
-            <p className="font-serif text-3xl tracking-[0.04em] text-velvet-ink">Velvet</p>
-            <p className="text-xs text-velvet-muted mt-1.5">{t('footerAddress')}</p>
+        <div className="max-w-7xl mx-auto px-6 md:px-10 lg:px-12 pt-10 pb-20 lg:py-12 grid grid-cols-1 md:grid-cols-3 items-center gap-6">
+          <div className="md:justify-self-start">
+            <p className="font-serif text-3xl tracking-[0.04em] text-velvet-ink leading-none">Velvet</p>
+            <p className="text-xs text-velvet-muted mt-2">{t('footerAddress')}</p>
           </div>
 
-          <div className="flex flex-wrap items-center gap-7 text-xs text-velvet-muted">
-            <a href="#catalog" className="hover:text-velvet-ink transition-colors">
+          <div className="flex flex-wrap items-center md:justify-self-center gap-7 text-xs font-medium text-velvet-muted">
+            <a href="#catalog" className="hover:text-velvet-plum transition-colors">
               {t('navCollection')}
             </a>
-            <a href="#boutiques" className="hover:text-velvet-ink transition-colors">
+            <a href="#boutiques" className="hover:text-velvet-plum transition-colors">
               {lang === 'uz' ? 'Butiklar' : 'Бутики'}
             </a>
-            <Link href="/checkout" className="hover:text-velvet-ink transition-colors">
+            <Link href="/checkout" className="hover:text-velvet-plum transition-colors">
               {t('footerCheckout')}
             </Link>
+          </div>
+
+          <div className="flex items-center md:justify-self-end gap-5 text-xs">
             <Link
               href="/admin"
               className="inline-flex items-center gap-1.5 text-velvet-plum font-medium hover:text-velvet-plum-dark transition-colors"
@@ -46,6 +49,7 @@ export default function HomePage() {
               <ShieldCheck className="w-3.5 h-3.5" />
               {t('footerAdmin')}
             </Link>
+            <span className="text-velvet-muted/80">© 2026 Velvet</span>
           </div>
         </div>
       </footer>

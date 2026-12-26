@@ -20,9 +20,9 @@ export function Header() {
 
   return (
     <header className="sticky top-0 z-50 w-full bg-white/80 backdrop-blur-md border-b border-velvet-border">
-      <div className="max-w-7xl mx-auto px-6 md:px-10 lg:px-12 h-[72px] flex items-center justify-between gap-4">
+      <div className="max-w-7xl mx-auto px-6 md:px-10 lg:px-12 h-[74px] grid grid-cols-2 lg:grid-cols-3 items-center gap-4">
         {/* Left: Brand */}
-        <div className="flex items-center gap-2 shrink-0">
+        <div className="flex items-center gap-2.5 justify-self-start shrink-0">
           <button
             type="button"
             onClick={() => setMobileOpen((v) => !v)}
@@ -43,20 +43,20 @@ export function Header() {
           </Link>
         </div>
 
-        {/* Center: Clean Minimal Navigation */}
+        {/* Center: Optically Centered Navigation */}
         <nav
           aria-label="Основная навигация"
-          className="hidden lg:flex items-center justify-center gap-8 text-[14px] text-velvet-muted whitespace-nowrap"
+          className="hidden lg:flex items-center justify-self-center gap-9 text-[14px] font-medium text-velvet-muted whitespace-nowrap"
         >
           {navLinks.map((link) => (
-            <a key={link.href} href={link.href} className="hover:text-velvet-ink transition-colors">
+            <a key={link.href} href={link.href} className="hover:text-velvet-plum transition-colors">
               {link.label}
             </a>
           ))}
         </nav>
 
         {/* Right: Language + Theme + Actions */}
-        <div className="flex items-center justify-end gap-2 whitespace-nowrap">
+        <div className="flex items-center justify-self-end gap-2 whitespace-nowrap">
           <div
             role="group"
             aria-label="Выбор языка"

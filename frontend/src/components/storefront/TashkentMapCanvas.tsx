@@ -176,7 +176,7 @@ export default function TashkentMapCanvas({
   }, [activeId, boutiques]);
 
   return (
-    <div className="relative w-full h-[380px] sm:h-[440px] lg:h-[520px] rounded-[24px] overflow-hidden border border-velvet-border shadow-[0_12px_32px_rgba(212,114,138,0.08)]">
+    <div className="relative w-full h-[380px] sm:h-[440px] lg:h-full lg:min-h-[540px] rounded-[24px] overflow-hidden border border-velvet-border shadow-[0_12px_32px_rgba(212,114,138,0.08)]">
       <div ref={containerRef} className="velvet-leaflet-map w-full h-full" />
       {/* Subtle milky-pink veil for seamless Velvet aesthetic */}
       <div

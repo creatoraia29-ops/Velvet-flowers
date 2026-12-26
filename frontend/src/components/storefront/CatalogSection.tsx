@@ -19,11 +19,11 @@ const OCCASIONS = [
 ];
 
 const COLORS = [
-  { id: 'all', label: 'Все оттенки', swatch: 'linear-gradient(135deg,#E6E0F8,#FFFFFF,#E8C5D4)' },
-  { id: 'lavender', label: 'Лавандовый', swatch: '#9F86C0' },
-  { id: 'white', label: 'Молочный', swatch: '#FFFFFF' },
-  { id: 'powder', label: 'Пудровый', swatch: '#E8C5D4' },
-  { id: 'lilac', label: 'Сливовый', swatch: '#5E548E' },
+  { id: 'all', label: 'Все оттенки', swatch: 'linear-gradient(135deg,#FFFDF9,#F4CED7,#D4728A)' },
+  { id: 'lavender', label: 'Лавандовый', swatch: '#C49BB2' },
+  { id: 'white', label: 'Молочный', swatch: '#FFFDF9' },
+  { id: 'powder', label: 'Пудровый', swatch: '#F4CED7' },
+  { id: 'lilac', label: 'Розовый', swatch: '#D4728A' },
 ];
 
 export function CatalogSection() {
@@ -83,7 +83,7 @@ export function CatalogSection() {
   };
 
   return (
-    <section id="catalog" className="py-20 md:py-28 lg:py-32 relative z-10">
+    <section id="catalog" className="py-16 md:py-24 border-t border-velvet-border/70 relative z-10">
       <div className="max-w-7xl mx-auto px-6 md:px-10 lg:px-12">
         <motion.div
           initial={{ opacity: 0, y: 18 }}
@@ -120,8 +120,8 @@ export function CatalogSection() {
           </div>
         </motion.div>
 
-        {/* Single-line quiet filter bar on desktop */}
-        <div className="bg-white rounded-3xl border border-velvet-border shadow-glass px-5 py-4 mb-12 flex flex-col xl:flex-row xl:items-center justify-between gap-4">
+        {/* Single-line quiet glass filter bar on desktop */}
+        <div className="bg-white/85 backdrop-blur-md rounded-[24px] border border-velvet-border shadow-glass px-5 py-4 mb-10 flex flex-col xl:flex-row xl:items-center justify-between gap-4">
           <div className="flex flex-wrap items-center gap-2">
             {occasions.map((o) => (
               <button
@@ -174,15 +174,15 @@ export function CatalogSection() {
           </div>
         </div>
 
-        {/* 3-column desktop, 2-column tablet, 1-column mobile grid */}
+        {/* Symmetrical 4-column desktop (2x4 for 8 bouquets), 2-column tablet, 1-column mobile grid */}
         {loading ? (
-          <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-8">
-            {Array.from({ length: 6 }).map((_, i) => (
-              <div key={i} className="glass-card rounded-3xl p-4 animate-pulse">
-                <div className="aspect-[4/5] rounded-2xl bg-velvet-milk mb-5" />
-                <div className="h-6 w-2/3 bg-velvet-milk rounded mb-2" />
-                <div className="h-4 w-full bg-velvet-milk rounded mb-5" />
-                <div className="h-10 w-full bg-velvet-milk rounded-full" />
+          <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-6">
+            {Array.from({ length: 8 }).map((_, i) => (
+              <div key={i} className="glass-card rounded-[24px] p-3.5 animate-pulse">
+                <div className="aspect-[4/5] rounded-[18px] bg-velvet-milk mb-4" />
+                <div className="h-5 w-2/3 bg-velvet-milk rounded mb-2" />
+                <div className="h-4 w-full bg-velvet-milk rounded mb-4" />
+                <div className="h-9 w-full bg-velvet-milk rounded-full" />
               </div>
             ))}
           </div>
@@ -215,19 +215,19 @@ export function CatalogSection() {
             </div>
           </div>
         ) : (
-          <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-8">
+          <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-6">
             {bouquets.map((b, idx) => (
               <motion.article
                 key={b.id}
-                initial={{ opacity: 0, y: 20 }}
+                initial={{ opacity: 0, y: 18 }}
                 whileInView={{ opacity: 1, y: 0 }}
                 viewport={{ once: true, margin: '-40px' }}
-                transition={{ duration: 0.45, delay: Math.min(idx * 0.05, 0.25) }}
+                transition={{ duration: 0.45, delay: Math.min(idx * 0.04, 0.24) }}
                 onClick={() => setSelected(b)}
                 data-cursor="Смотреть"
-                className="group glass-card rounded-3xl p-4 cursor-pointer hover:shadow-velvet-lg transition-all duration-300 h-full flex flex-col"
+                className="group glass-card rounded-[24px] p-3.5 cursor-pointer hover:shadow-velvet-lg hover:-translate-y-0.5 transition-all duration-300 h-full flex flex-col"
               >
-                <div className="relative aspect-[4/5] rounded-2xl overflow-hidden bg-velvet-milk mb-5">
+                <div className="relative aspect-[4/5] rounded-[18px] overflow-hidden bg-velvet-milk mb-4">
                   <img
                     src={b.imageUrl}
                     alt={b.name}
@@ -237,21 +237,21 @@ export function CatalogSection() {
                     className="w-full h-full object-cover group-hover:scale-[1.03] transition-transform duration-500"
                   />
                   {b.featured && (
-                    <span className="absolute top-3.5 left-3.5 rounded-full bg-white/90 backdrop-blur-md px-3 py-1 text-[10px] uppercase tracking-[0.2em] font-semibold text-velvet-plum border border-velvet-border">
+                    <span className="absolute top-3 left-3 rounded-full bg-white/90 backdrop-blur-md px-2.5 py-1 text-[10px] uppercase tracking-[0.18em] font-semibold text-velvet-plum border border-velvet-border">
                       Signature
                     </span>
                   )}
-                  <span className="tabular-nums absolute top-3.5 right-3.5 rounded-full bg-white/90 backdrop-blur-md px-2.5 py-1 text-[11px] text-velvet-muted border border-velvet-border">
+                  <span className="tabular-nums absolute top-3 right-3 rounded-full bg-white/90 backdrop-blur-md px-2.5 py-1 text-[11px] text-velvet-muted border border-velvet-border">
                     {b.stock} {t('inStockShort')}
                   </span>
 
-                  <div className="absolute inset-x-3.5 bottom-3.5 opacity-0 translate-y-1.5 group-hover:opacity-100 group-hover:translate-y-0 transition-all duration-300">
+                  <div className="absolute inset-x-3 bottom-3 opacity-0 translate-y-1.5 group-hover:opacity-100 group-hover:translate-y-0 transition-all duration-300">
                     <button
                       onClick={(e) => {
                         e.stopPropagation();
                         setSelected(b);
                       }}
-                      className="w-full inline-flex items-center justify-center gap-1.5 rounded-full bg-white/95 backdrop-blur-md py-2.5 text-xs font-medium text-velvet-ink border border-velvet-border hover:bg-white transition-colors"
+                      className="w-full inline-flex items-center justify-center gap-1.5 rounded-full bg-white/95 backdrop-blur-md py-2 text-xs font-medium text-velvet-ink border border-velvet-border hover:bg-white transition-colors"
                     >
                       <Eye className="w-3.5 h-3.5 text-velvet-lavender" />
                       {t('detailsBtn')}
@@ -259,23 +259,23 @@ export function CatalogSection() {
                   </div>
                 </div>
 
-                <div className="px-1.5 flex-1 flex flex-col">
-                  <h3 className="font-serif text-[26px] tracking-tight leading-[1.15] text-velvet-ink">
+                <div className="px-1 flex-1 flex flex-col">
+                  <h3 className="font-serif text-[22px] tracking-tight leading-[1.18] text-velvet-ink">
                     {b.name}
                   </h3>
-                  <p className="text-[14px] text-velvet-muted mt-2 leading-relaxed line-clamp-2">
+                  <p className="text-[13px] text-velvet-muted mt-1.5 leading-relaxed line-clamp-2">
                     {b.subtitle}
                   </p>
 
                   {/* Strictly aligned bottom bar */}
-                  <div className="mt-auto pt-5">
-                    <div className="flex items-center justify-between pt-4 border-t border-velvet-border/80">
-                      <span className="tabular-nums text-[17px] font-semibold text-velvet-lavender">
+                  <div className="mt-auto pt-4">
+                    <div className="flex items-center justify-between gap-2 pt-3.5 border-t border-velvet-border/80">
+                      <span className="tabular-nums text-[15px] font-semibold text-velvet-plum whitespace-nowrap">
                         {formatPrice(b.price)}
                       </span>
                       <button
                         onClick={(e) => handleQuickAdd(e, b)}
-                        className="inline-flex items-center gap-1.5 rounded-full bg-velvet-plum hover:bg-velvet-plum-dark text-white px-4 py-2 text-xs font-medium transition-colors"
+                        className="inline-flex items-center gap-1.5 rounded-full bg-velvet-plum hover:bg-velvet-plum-dark text-white px-3.5 py-2 text-xs font-medium transition-colors whitespace-nowrap"
                       >
                         <ShoppingBag className="w-3.5 h-3.5" />
                         {t('addToCart')}

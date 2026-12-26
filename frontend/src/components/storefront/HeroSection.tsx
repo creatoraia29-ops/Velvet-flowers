@@ -16,14 +16,14 @@ export function HeroSection() {
   };
 
   return (
-    <section className="relative pt-12 pb-16 md:pt-16 md:pb-20 lg:pt-16 lg:pb-24">
-      <div className="max-w-7xl mx-auto px-6 md:px-10 lg:px-12 grid grid-cols-1 lg:grid-cols-2 gap-12 lg:gap-16 items-center">
-        {/* Left 50%: Clean Editorial Copy */}
+    <section className="relative pt-10 pb-16 md:pt-14 md:pb-20 lg:pt-16 lg:pb-24">
+      <div className="max-w-7xl mx-auto px-6 md:px-10 lg:px-12 grid grid-cols-1 lg:grid-cols-12 gap-10 lg:gap-14 items-center">
+        {/* Left 6 cols: Clean Editorial Copy */}
         <motion.div
           initial={{ opacity: 0, y: 14 }}
           animate={{ opacity: 1, y: 0 }}
           transition={{ duration: 0.6, ease: [0.22, 1, 0.36, 1] }}
-          className="relative z-10 flex flex-col items-start"
+          className="lg:col-span-6 relative z-10 flex flex-col items-start"
         >
           <div className="inline-flex items-center gap-3 mb-5">
             <span className="h-[1px] w-7 bg-velvet-plum" />
@@ -87,19 +87,19 @@ export function HeroSection() {
           </div>
         </motion.div>
 
-        {/* Right 50%: Clean Framed Florist Photography */}
+        {/* Right 6 cols: Clean Framed Florist Photography */}
         <motion.div
           initial={{ opacity: 0, scale: 0.98 }}
           animate={{ opacity: 1, scale: 1 }}
           transition={{ duration: 0.7, delay: 0.08, ease: [0.22, 1, 0.36, 1] }}
-          className="relative w-full"
+          className="lg:col-span-6 relative w-full"
         >
-          <div className="rounded-3xl p-2.5 bg-white border border-velvet-border shadow-velvet">
-            <div className="relative aspect-[4/4.5] max-h-[500px] w-full rounded-2xl overflow-hidden bg-velvet-milk">
+          <div className="rounded-[28px] p-2.5 bg-white/85 backdrop-blur-md border border-velvet-border shadow-velvet">
+            <div className="relative aspect-[5/4.7] max-h-[520px] w-full rounded-[20px] overflow-hidden bg-velvet-milk">
               <img
                 src="/images/hero-florist.jpg"
                 alt="Флорист Velvet собирает авторский букет вручную"
-                className="w-full h-full object-cover"
+                className="w-full h-full object-cover object-center"
               />
             </div>
           </div>
