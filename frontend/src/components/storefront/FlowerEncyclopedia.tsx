@@ -113,7 +113,7 @@ export function FlowerEncyclopedia() {
                   className={`w-full text-left rounded-3xl p-4 sm:p-5 border transition-all duration-300 flex items-center gap-4 ${
                     isSelected
                       ? 'glass-card border-velvet-lavender shadow-velvet translate-x-1'
-                      : 'bg-white/60 border-velvet-border hover:border-velvet-lavender/60'
+                      : 'bg-velvet-white/80 border-velvet-border hover:border-velvet-lavender/60'
                   }`}
                 >
                   <img

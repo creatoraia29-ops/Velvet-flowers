@@ -86,6 +86,9 @@ export function ProductModal({ bouquet, onClose }: { bouquet: Bouquet | null; on
           exit={{ opacity: 0, scale: 0.96, y: 12 }}
           transition={{ duration: 0.3, ease: [0.22, 1, 0.36, 1] }}
           onClick={(e) => e.stopPropagation()}
+          role="dialog"
+          aria-modal="true"
+          aria-label={bouquet.name}
           className="relative w-full max-w-4xl bg-white rounded-3xl border border-velvet-border shadow-velvet-lg overflow-hidden grid grid-cols-1 md:grid-cols-12 max-h-[90vh]"
         >
           <button

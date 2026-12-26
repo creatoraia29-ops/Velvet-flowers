@@ -38,7 +38,7 @@ interface ServerPricing {
 
 export default function CheckoutPage() {
   const router = useRouter();
-  const { items, clearCart } = useCart();
+  const { items, clearCart, removeItem } = useCart();
   const { showToast } = useToast();
 
   const [customerName, setCustomerName] = useState('');
@@ -121,7 +121,18 @@ export default function CheckoutPage() {
         if (!cancelled) setServerPricing(data);
       })
       .catch((err) => {
-        if (!cancelled) showToast(err instanceof Error ? err.message : 'Ошибка расчёта', 'error');
+        if (cancelled) return;
+        const msg = err instanceof Error ? err.message : 'Ошибка расчёта';
+        const staleMatch = msg.match(/Букет\s+([^\s]+)\s+недоступен/);
+        if (staleMatch?.[1]) {
+          const badItem = items.find((i) => i.bouquetId === staleMatch[1]);
+          if (badItem) {
+            removeItem(badItem.key);
+            showToast(`Устаревшая позиция «${badItem.title}» удалена из корзины`, 'info');
+            return;
+          }
+        }
+        showToast(msg, 'error');
       })
       .finally(() => {
         if (!cancelled) setCalculating(false);
