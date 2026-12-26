@@ -275,7 +275,7 @@ export function CatalogSection() {
                       </span>
                       <button
                         onClick={(e) => handleQuickAdd(e, b)}
-                        className="inline-flex items-center gap-1.5 rounded-full bg-velvet-plum hover:bg-velvet-plum-dark text-white px-3.5 py-2 text-xs font-medium transition-colors whitespace-nowrap"
+                        className="velvet-btn-press inline-flex items-center gap-1.5 rounded-full bg-velvet-plum hover:bg-velvet-plum-dark text-white px-3.5 py-2 text-xs font-medium whitespace-nowrap"
                       >
                         <ShoppingBag className="w-3.5 h-3.5" />
                         {t('addToCart')}

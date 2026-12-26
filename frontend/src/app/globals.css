@@ -336,13 +336,146 @@ select option {
   }
 }
 
+/* =========================================================================
+   MINIMALIST TACTILE BUTTON PRESS & THEMATIC AI-FLORIST HOVER
+   ========================================================================= */
+.velvet-btn-press {
+  position: relative;
+  overflow: hidden;
+  transition:
+    transform 0.16s cubic-bezier(0.22, 1, 0.36, 1),
+    background-color 0.2s ease,
+    border-color 0.2s ease,
+    box-shadow 0.25s ease;
+}
+
+.velvet-btn-press::after {
+  content: '';
+  position: absolute;
+  inset: 0;
+  border-radius: inherit;
+  background: radial-gradient(circle at center, rgba(255, 255, 255, 0.36) 0%, transparent 68%);
+  opacity: 0;
+  transform: scale(0.45);
+  transition:
+    transform 0.38s cubic-bezier(0.22, 1, 0.36, 1),
+    opacity 0.32s ease;
+  pointer-events: none;
+}
+
+.velvet-btn-press:hover:not(:disabled) {
+  transform: translateY(-1px);
+  box-shadow: 0 10px 24px rgba(212, 114, 138, 0.2);
+}
+
+.velvet-btn-press:active:not(:disabled) {
+  transform: translateY(0) scale(0.965);
+  box-shadow: 0 4px 12px rgba(212, 114, 138, 0.18);
+}
+
+.velvet-btn-press:active:not(:disabled)::after {
+  opacity: 1;
+  transform: scale(1.25);
+  transition: transform 0.12s ease-out, opacity 0.12s ease-out;
+}
+
+/* Thematic AI-Florist Hover: soft floral aura + silk sheen + rising petals */
+.velvet-ai-btn {
+  position: relative;
+  transition:
+    transform 0.22s cubic-bezier(0.22, 1, 0.36, 1),
+    background-color 0.22s ease,
+    border-color 0.22s ease,
+    box-shadow 0.3s ease;
+}
+
+.velvet-ai-btn:hover {
+  transform: translateY(-1.5px);
+  box-shadow:
+    0 12px 30px rgba(212, 114, 138, 0.28),
+    0 0 0 4px rgba(244, 206, 215, 0.48);
+}
+
+.velvet-ai-btn:active {
+  transform: translateY(0) scale(0.965);
+}
+
+.velvet-ai-sheen {
+  position: absolute;
+  inset: 0;
+  border-radius: inherit;
+  overflow: hidden;
+  pointer-events: none;
+}
+
+.velvet-ai-sheen::before {
+  content: '';
+  position: absolute;
+  top: -20%;
+  left: -75%;
+  width: 55%;
+  height: 140%;
+  background: linear-gradient(
+    115deg,
+    transparent 0%,
+    rgba(255, 255, 255, 0.28) 50%,
+    transparent 100%
+  );
+  transform: skewX(-18deg);
+  transition: left 0.65s cubic-bezier(0.22, 1, 0.36, 1);
+}
+
+.velvet-ai-btn:hover .velvet-ai-sheen::before {
+  left: 130%;
+}
+
+.velvet-ai-petal {
+  position: absolute;
+  pointer-events: none;
+  border-radius: 70% 30% 65% 35% / 60% 40% 60% 40%;
+  background: #f4ced7;
+  opacity: 0;
+  transform: translateY(4px) scale(0.5) rotate(0deg);
+}
+
+.velvet-ai-btn:hover .velvet-ai-petal-1 {
+  animation: velvetPetalFloat 1.35s cubic-bezier(0.22, 1, 0.36, 1) infinite;
+}
+
+.velvet-ai-btn:hover .velvet-ai-petal-2 {
+  animation: velvetPetalFloat 1.55s cubic-bezier(0.22, 1, 0.36, 1) 0.22s infinite;
+}
+
+.velvet-ai-btn:hover .velvet-ai-petal-3 {
+  animation: velvetPetalFloat 1.45s cubic-bezier(0.22, 1, 0.36, 1) 0.45s infinite;
+}
+
+@keyframes velvetPetalFloat {
+  0% {
+    opacity: 0;
+    transform: translateY(4px) scale(0.45) rotate(-12deg);
+  }
+  28% {
+    opacity: 0.9;
+  }
+  100% {
+    opacity: 0;
+    transform: translateY(-20px) translateX(6px) scale(1) rotate(32deg);
+  }
+}
+
 @media (prefers-reduced-motion: reduce) {
   html {
     scroll-behavior: auto;
   }
-  .velvet-pin-pulse {
-    animation: none;
-    transform: scale(0.9);
-    opacity: 0.35;
+  .velvet-pin-pulse,
+  .velvet-ai-petal {
+    animation: none !important;
+  }
+  .velvet-btn-press:hover,
+  .velvet-btn-press:active,
+  .velvet-ai-btn:hover,
+  .velvet-ai-btn:active {
+    transform: none;
   }
 }

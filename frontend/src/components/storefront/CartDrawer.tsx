@@ -157,7 +157,7 @@ export function CartDrawer() {
                 <Link
                   href="/checkout"
                   onClick={closeCart}
-                  className="w-full inline-flex items-center justify-center gap-2 rounded-full bg-velvet-plum hover:bg-velvet-plum-dark text-white py-3.5 text-sm font-medium shadow-velvet transition-colors"
+                  className="velvet-btn-press w-full inline-flex items-center justify-center gap-2 rounded-full bg-velvet-plum hover:bg-velvet-plum-dark text-white py-3.5 text-sm font-medium shadow-velvet"
                 >
                   <span>{t('cartCheckoutCta')}</span>
                   <ArrowRight className="w-4 h-4" />

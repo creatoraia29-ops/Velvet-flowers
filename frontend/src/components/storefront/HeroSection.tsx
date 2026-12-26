@@ -52,15 +52,16 @@ export function HeroSection() {
             <MagneticButton
               size="lg"
               variant="secondary"
+              className="group velvet-ai-btn"
               onClick={() =>
                 openChat(
                   lang === 'uz'
                     ? 'Romantik kecha uchun 1 100 000 so‘mgacha nafis guldasta tanlab bering'
-                    : 'Помоги подобрать нежный лавандовый букет до 1 100 000 сум',
+                    : 'Помоги подобрать нежный розовый букет до 1 100 000 сум',
                 )
               }
             >
-              <Sparkles className="w-4 h-4 text-velvet-plum" />
+              <Sparkles className="w-4 h-4 text-velvet-plum transition-transform duration-300 ease-out group-hover:rotate-[22deg] group-hover:scale-110" />
               <span>{t('aiFlorist')}</span>
             </MagneticButton>
           </div>

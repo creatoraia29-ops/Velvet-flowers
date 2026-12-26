@@ -99,10 +99,11 @@ export function Header() {
           <button
             type="button"
             onClick={() => openChat()}
-            className="hidden md:inline-flex items-center gap-1.5 rounded-full bg-velvet-milk border border-velvet-border hover:border-velvet-plum px-3.5 py-2 text-xs font-medium text-velvet-ink transition-colors"
+            className="group velvet-ai-btn hidden md:inline-flex items-center gap-1.5 rounded-full bg-velvet-milk border border-velvet-border hover:border-velvet-plum px-3.5 py-2 text-xs font-medium text-velvet-ink"
           >
-            <Sparkles className="w-3.5 h-3.5 text-velvet-plum" />
-            <span>{t('aiFlorist')}</span>
+            <span aria-hidden="true" className="velvet-ai-sheen" />
+            <Sparkles className="relative z-10 w-3.5 h-3.5 text-velvet-plum transition-transform duration-300 ease-out group-hover:rotate-[22deg] group-hover:scale-110" />
+            <span className="relative z-10">{t('aiFlorist')}</span>
           </button>
 
           <Link
@@ -117,7 +118,7 @@ export function Header() {
           <button
             type="button"
             onClick={openCart}
-            className="relative inline-flex items-center gap-2 rounded-full bg-velvet-plum hover:bg-velvet-plum-dark text-white px-3.5 sm:px-4 py-2 text-xs font-medium transition-colors"
+            className="velvet-btn-press relative inline-flex items-center gap-2 rounded-full bg-velvet-plum hover:bg-velvet-plum-dark text-white px-3.5 sm:px-4 py-2 text-xs font-medium"
             aria-label={t('cart')}
           >
             <ShoppingBag className="w-4 h-4" />

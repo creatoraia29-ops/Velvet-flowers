@@ -203,14 +203,28 @@ export function AIFloristWidget() {
         <motion.button
           initial={{ scale: 0.9, opacity: 0 }}
           animate={{ scale: 1, opacity: 1 }}
-          whileHover={{ scale: 1.03 }}
-          whileTap={{ scale: 0.97 }}
+          whileTap={{ scale: 0.955 }}
           onClick={() => openChat()}
           data-cursor="AI-чат"
-          className="fixed bottom-6 right-6 z-[60] inline-flex items-center gap-2.5 rounded-full bg-velvet-plum hover:bg-velvet-plum-dark text-white px-5 py-3.5 shadow-velvet-lg transition-colors"
+          className="group velvet-ai-btn fixed bottom-6 right-6 z-[60] inline-flex items-center gap-2.5 rounded-full bg-velvet-plum hover:bg-velvet-plum-dark text-white px-5 py-3.5 shadow-velvet-lg"
         >
-          <Sparkles className="w-4 h-4 text-velvet-mist" />
-          <span className="text-sm font-medium">{t('aiLauncher')}</span>
+          {/* Minimalist silk sheen */}
+          <span aria-hidden="true" className="velvet-ai-sheen" />
+          {/* 3 delicate thematic floral petals rising on hover */}
+          <span
+            aria-hidden="true"
+            className="velvet-ai-petal velvet-ai-petal-1 w-2 h-1.5 -top-1 left-5"
+          />
+          <span
+            aria-hidden="true"
+            className="velvet-ai-petal velvet-ai-petal-2 w-1.5 h-1.5 -top-1.5 right-10 bg-white/90"
+          />
+          <span
+            aria-hidden="true"
+            className="velvet-ai-petal velvet-ai-petal-3 w-2 h-1.5 -top-1 right-4"
+          />
+          <Sparkles className="relative z-10 w-4 h-4 text-velvet-mist transition-transform duration-300 ease-out group-hover:rotate-[22deg] group-hover:scale-110" />
+          <span className="relative z-10 text-sm font-medium">{t('aiLauncher')}</span>
         </motion.button>
       )}
 
