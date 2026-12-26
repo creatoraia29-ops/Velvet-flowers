@@ -35,7 +35,7 @@ export function HeroSection() {
           <h1 className="font-serif text-[46px] sm:text-[56px] lg:text-[64px] leading-[1.05] tracking-[-0.02em] font-medium text-velvet-ink mb-6">
             {t('heroTitle1')}
             <span className="block italic font-normal text-velvet-plum mt-1.5 tracking-[-0.01em]">
-              {lang === 'uz' ? 'lavanda ipaklarida' : 'в лавандовом шёлке'}
+              {lang === 'uz' ? 'pushti ipaklarda' : 'в нежном шёлке'}
             </span>
           </h1>
 

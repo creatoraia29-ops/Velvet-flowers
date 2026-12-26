@@ -14,11 +14,12 @@ export function Header() {
 
   const navLinks = [
     { href: '/#catalog', label: t('navCollection') },
+    { href: '/#boutiques', label: lang === 'uz' ? 'Butiklar' : 'Бутики' },
     { href: '/checkout', label: t('footerCheckout') },
   ];
 
   return (
-    <header className="sticky top-0 z-50 w-full bg-white/90 backdrop-blur-md border-b border-velvet-border">
+    <header className="sticky top-0 z-50 w-full bg-white/80 backdrop-blur-md border-b border-velvet-border">
       <div className="max-w-7xl mx-auto px-6 md:px-10 lg:px-12 h-[72px] flex items-center justify-between gap-4">
         {/* Left: Brand */}
         <div className="flex items-center gap-2 shrink-0">

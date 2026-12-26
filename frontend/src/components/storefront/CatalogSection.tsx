@@ -83,7 +83,7 @@ export function CatalogSection() {
   };
 
   return (
-    <section id="catalog" className="py-20 md:py-28 lg:py-32 bg-velvet-milk relative z-10">
+    <section id="catalog" className="py-20 md:py-28 lg:py-32 relative z-10">
       <div className="max-w-7xl mx-auto px-6 md:px-10 lg:px-12">
         <motion.div
           initial={{ opacity: 0, y: 18 }}

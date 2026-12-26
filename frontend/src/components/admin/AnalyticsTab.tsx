@@ -112,17 +112,17 @@ export function AnalyticsTab({ data }: { data: AnalyticsData | null }) {
               <AreaChart data={data.revenueSeries}>
                 <defs>
                   <linearGradient id="velvetRev" x1="0" y1="0" x2="0" y2="1">
-                    <stop offset="5%" stopColor="#7E5FA6" stopOpacity={0.36} />
-                    <stop offset="95%" stopColor="#D8C9EB" stopOpacity={0.04} />
+                    <stop offset="5%" stopColor="#D4728A" stopOpacity={0.36} />
+                    <stop offset="95%" stopColor="#F4CED7" stopOpacity={0.04} />
                   </linearGradient>
                 </defs>
-                <CartesianGrid strokeDasharray="3 3" stroke="#EAE4F2" />
-                <XAxis dataKey="date" tick={{ fill: '#6E6A7C', fontSize: 11 }} />
-                <YAxis tick={{ fill: '#6E6A7C', fontSize: 11 }} />
+                <CartesianGrid strokeDasharray="3 3" stroke="#F2DCE0" />
+                <XAxis dataKey="date" tick={{ fill: '#7D6167', fontSize: 11 }} />
+                <YAxis tick={{ fill: '#7D6167', fontSize: 11 }} />
                 <Tooltip
                   contentStyle={{
                     borderRadius: 16,
-                    border: '1px solid #EAE4F2',
+                    border: '1px solid #F2DCE0',
                     backgroundColor: 'rgba(255,255,255,0.95)',
                     fontSize: 12,
                   }}
@@ -131,7 +131,7 @@ export function AnalyticsTab({ data }: { data: AnalyticsData | null }) {
                   type="monotone"
                   dataKey="revenue"
                   name="Выручка (сум)"
-                  stroke="#7E5FA6"
+                  stroke="#D4728A"
                   strokeWidth={2.5}
                   fill="url(#velvetRev)"
                 />
@@ -146,18 +146,18 @@ export function AnalyticsTab({ data }: { data: AnalyticsData | null }) {
           <div className="h-72 w-full">
             <ResponsiveContainer width="100%" height="100%">
               <BarChart data={chartStatusData}>
-                <CartesianGrid strokeDasharray="3 3" stroke="#EAE4F2" />
-                <XAxis dataKey="name" tick={{ fill: '#6E6A7C', fontSize: 11 }} />
-                <YAxis allowDecimals={false} tick={{ fill: '#6E6A7C', fontSize: 11 }} />
+                <CartesianGrid strokeDasharray="3 3" stroke="#F2DCE0" />
+                <XAxis dataKey="name" tick={{ fill: '#7D6167', fontSize: 11 }} />
+                <YAxis allowDecimals={false} tick={{ fill: '#7D6167', fontSize: 11 }} />
                 <Tooltip
                   contentStyle={{
                     borderRadius: 16,
-                    border: '1px solid #EAE4F2',
+                    border: '1px solid #F2DCE0',
                     backgroundColor: 'rgba(255,255,255,0.95)',
                     fontSize: 12,
                   }}
                 />
-                <Bar dataKey="count" name="Заказов" fill="#7E5FA6" radius={[10, 10, 0, 0]} />
+                <Bar dataKey="count" name="Заказов" fill="#D4728A" radius={[10, 10, 0, 0]} />
               </BarChart>
             </ResponsiveContainer>
           </div>

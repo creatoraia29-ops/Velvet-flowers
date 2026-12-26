@@ -3,62 +3,71 @@
 @tailwind utilities;
 
 /* =========================================================================
-   VELVET LAVENDER — 60/30/10 QUIET LUXURY PALETTE
-   60% Background #FAF8FC | 30% Cards #FFFFFF (#EAE2F2) | 10% Accent #7E5FA6
+   VELVET — MILKY & SOFT PINK LUXURY PALETTE
+   Background: linear-gradient(180deg, #FFFDF9 0%, #FDF2F4 50%, #FAF0F2 100%)
+   Cards: #FFFFFF / rgba(255,255,255,0.82) | Border: #F2DCE0 | Soft: #F9E4E8
+   Accent: #D4728A (hover #BC5D75) | Secondary: #F4CED7
+   Text: #3A2429 | Muted: #7D6167
    ========================================================================= */
 :root,
 [data-theme='light'] {
-  --velvet-bg: #faf8fc;
+  --velvet-bg: #fffdf9;
+  --velvet-bg-gradient: linear-gradient(180deg, #fffdf9 0%, #fdf2f4 50%, #faf0f2 100%);
   --velvet-card: #ffffff;
-  --velvet-border: #eae2f2;
-  --velvet-accent: #7e5fa6;
-  --velvet-accent-hover: #694c8f;
-  --velvet-secondary: #d8c9eb;
-  --velvet-text: #2b2136;
-  --velvet-text-muted: #6e627a;
+  --velvet-glass: rgba(255, 255, 255, 0.82);
+  --velvet-soft: #f9e4e8;
+  --velvet-border: #f2dce0;
+  --velvet-accent: #d4728a;
+  --velvet-accent-hover: #bc5d75;
+  --velvet-secondary: #f4ced7;
+  --velvet-text: #3a2429;
+  --velvet-text-muted: #7d6167;
 
-  --v-surface-rgb: 255 255 255;    /* #FFFFFF — cards & elevated surfaces */
-  --v-bg-alt-rgb: 250 248 252;     /* #FAF8FC — main 60% page background */
-  --v-mist-rgb: 216 201 235;       /* #D8C9EB — secondary soft lavender */
-  --v-lavender-rgb: 126 95 166;    /* #7E5FA6 — primary accent */
-  --v-plum-rgb: 126 95 166;        /* #7E5FA6 — primary CTA button */
-  --v-plum-dark-rgb: 105 76 143;   /* #694C8F — CTA hover */
-  --v-ink-rgb: 43 33 54;           /* #2B2136 — primary text */
-  --v-muted-rgb: 110 98 122;       /* #6E627A — secondary text */
-  --v-border-rgb: 234 226 242;     /* #EAE2F2 — crisp hairline border */
+  --v-surface-rgb: 255 255 255;    /* #FFFFFF — cards & modals */
+  --v-bg-alt-rgb: 249 228 232;     /* #F9E4E8 — soft blocks & badges */
+  --v-mist-rgb: 244 206 215;       /* #F4CED7 — secondary accent */
+  --v-lavender-rgb: 212 114 138;   /* #D4728A — primary accent */
+  --v-plum-rgb: 212 114 138;       /* #D4728A — primary buttons & active states */
+  --v-plum-dark-rgb: 188 93 117;   /* #BC5D75 — hover state */
+  --v-ink-rgb: 58 36 41;           /* #3A2429 — primary text & headings */
+  --v-muted-rgb: 125 97 103;       /* #7D6167 — secondary text */
+  --v-border-rgb: 242 220 224;     /* #F2DCE0 — thin border */
 
-  --v-panel-bg: rgba(255, 255, 255, 0.88);
+  --v-panel-bg: rgba(255, 255, 255, 0.82);
   --v-card-bg: #ffffff;
-  --v-shadow: 0 14px 36px -20px rgba(43, 33, 54, 0.12);
-  --v-shadow-lg: 0 24px 54px -22px rgba(43, 33, 54, 0.16);
-  --v-shadow-glass: 0 8px 24px -14px rgba(43, 33, 54, 0.08);
+  --v-shadow: 0 12px 32px rgba(212, 114, 138, 0.08);
+  --v-shadow-lg: 0 18px 42px rgba(212, 114, 138, 0.14);
+  --v-shadow-glass: 0 12px 32px rgba(212, 114, 138, 0.08);
 }
 
 [data-theme='dark'] {
-  --velvet-bg: #15111c;
-  --velvet-card: #1e1828;
-  --velvet-border: #322942;
-  --velvet-accent: #9b7ec4;
-  --velvet-accent-hover: #8667b3;
-  --velvet-secondary: #392e4d;
-  --velvet-text: #f6f2fa;
-  --velvet-text-muted: #aba0b8;
+  --velvet-bg: #1c1316;
+  --velvet-bg-gradient: linear-gradient(180deg, #1c1316 0%, #24171c 50%, #1a1114 100%);
+  --velvet-card: #271a1f;
+  --velvet-glass: rgba(39, 26, 31, 0.82);
+  --velvet-soft: #36232b;
+  --velvet-border: #4a313b;
+  --velvet-accent: #e08299;
+  --velvet-accent-hover: #cc6d84;
+  --velvet-secondary: #5e3d49;
+  --velvet-text: #fdf4f6;
+  --velvet-text-muted: #c8adb4;
 
-  --v-surface-rgb: 30 24 40;       /* #1E1828 */
-  --v-bg-alt-rgb: 21 17 28;        /* #15111C */
-  --v-mist-rgb: 57 46 77;          /* #392E4D */
-  --v-lavender-rgb: 184 159 220;   /* #B89FDC */
-  --v-plum-rgb: 126 95 166;        /* #7E5FA6 */
-  --v-plum-dark-rgb: 105 76 143;   /* #694C8F */
-  --v-ink-rgb: 246 242 250;        /* #F6F2FA */
-  --v-muted-rgb: 171 160 184;      /* #ABA0B8 */
-  --v-border-rgb: 50 41 66;        /* #322942 */
+  --v-surface-rgb: 39 26 31;       /* #271A1F */
+  --v-bg-alt-rgb: 54 35 43;        /* #36232B */
+  --v-mist-rgb: 94 61 73;          /* #5E3D49 */
+  --v-lavender-rgb: 224 130 153;   /* #E08299 */
+  --v-plum-rgb: 212 114 138;       /* #D4728A */
+  --v-plum-dark-rgb: 188 93 117;   /* #BC5D75 */
+  --v-ink-rgb: 253 244 246;        /* #FDF4F6 */
+  --v-muted-rgb: 200 173 180;      /* #C8ADB4 */
+  --v-border-rgb: 74 49 59;        /* #4A313B */
 
-  --v-panel-bg: rgba(21, 17, 28, 0.88);
-  --v-card-bg: #1e1828;
-  --v-shadow: 0 18px 44px -20px rgba(4, 2, 10, 0.65);
-  --v-shadow-lg: 0 28px 64px -22px rgba(4, 2, 10, 0.8);
-  --v-shadow-glass: 0 10px 28px -14px rgba(4, 2, 10, 0.52);
+  --v-panel-bg: rgba(39, 26, 31, 0.84);
+  --v-card-bg: #271a1f;
+  --v-shadow: 0 12px 32px rgba(10, 4, 6, 0.5);
+  --v-shadow-lg: 0 20px 48px rgba(10, 4, 6, 0.68);
+  --v-shadow-glass: 0 12px 32px rgba(10, 4, 6, 0.45);
 }
 
 html {
@@ -69,7 +78,8 @@ html {
 }
 
 body {
-  background-color: var(--velvet-bg);
+  background: var(--velvet-bg-gradient);
+  background-attachment: fixed;
   color: var(--velvet-text);
   font-size: 15px;
   line-height: 1.65;
@@ -96,19 +106,19 @@ p {
   background-color: var(--velvet-card);
 }
 [data-theme='dark'] .bg-white\/95 {
-  background-color: rgba(30, 24, 40, 0.96);
+  background-color: rgba(39, 26, 31, 0.96);
 }
 [data-theme='dark'] .bg-white\/90 {
-  background-color: rgba(30, 24, 40, 0.92);
+  background-color: rgba(39, 26, 31, 0.9);
 }
 [data-theme='dark'] .bg-white\/85 {
-  background-color: rgba(30, 24, 40, 0.88);
+  background-color: rgba(39, 26, 31, 0.86);
 }
 [data-theme='dark'] .bg-white\/80 {
-  background-color: rgba(21, 17, 28, 0.88);
+  background-color: rgba(39, 26, 31, 0.82);
 }
 [data-theme='dark'] .hover\:bg-white:hover {
-  background-color: rgb(var(--v-mist-rgb));
+  background-color: rgb(var(--v-bg-alt-rgb));
 }
 
 .velvet-container {
@@ -117,8 +127,8 @@ p {
 
 .glass-panel {
   background: var(--v-panel-bg);
-  backdrop-filter: blur(14px);
-  -webkit-backdrop-filter: blur(14px);
+  backdrop-filter: blur(12px);
+  -webkit-backdrop-filter: blur(12px);
   border: 1px solid var(--velvet-border);
   box-shadow: var(--v-shadow-glass);
 }
@@ -149,8 +159,190 @@ select option {
   background: var(--velvet-accent);
 }
 
+/* =========================================================================
+   VELVET LEAFLET MAP CUSTOMIZATION (TASHKENT BOUTIQUES)
+   ========================================================================= */
+.velvet-leaflet-map {
+  font-family: inherit !important;
+  background: #fdf2f4 !important;
+  z-index: 10;
+}
+
+.velvet-leaflet-map .leaflet-tile-pane {
+  filter: sepia(12%) saturate(90%) brightness(102%) hue-rotate(-10deg);
+}
+
+[data-theme='dark'] .velvet-leaflet-map .leaflet-tile-pane {
+  filter: invert(92%) hue-rotate(155deg) sepia(18%) saturate(85%) brightness(88%);
+}
+
+/* Glassmorphism Zoom Controls */
+.velvet-leaflet-map .leaflet-control-zoom {
+  border: 1px solid var(--velvet-border) !important;
+  border-radius: 16px !important;
+  overflow: hidden;
+  box-shadow: 0 12px 32px rgba(212, 114, 138, 0.12) !important;
+  margin: 16px !important;
+}
+
+.velvet-leaflet-map .leaflet-control-zoom a {
+  width: 38px !important;
+  height: 38px !important;
+  line-height: 36px !important;
+  background: rgba(255, 255, 255, 0.85) !important;
+  backdrop-filter: blur(12px);
+  -webkit-backdrop-filter: blur(12px);
+  color: #3a2429 !important;
+  border-bottom: 1px solid #f2dce0 !important;
+  font-size: 18px !important;
+  font-weight: 500 !important;
+  transition: background-color 0.2s ease, color 0.2s ease;
+}
+
+.velvet-leaflet-map .leaflet-control-zoom a:last-child {
+  border-bottom: none !important;
+}
+
+.velvet-leaflet-map .leaflet-control-zoom a:hover {
+  background: #f9e4e8 !important;
+  color: #d4728a !important;
+}
+
+[data-theme='dark'] .velvet-leaflet-map .leaflet-control-zoom a {
+  background: rgba(39, 26, 31, 0.86) !important;
+  color: #fdf4f6 !important;
+  border-bottom-color: #4a313b !important;
+}
+
+/* Attribution subtlety */
+.velvet-leaflet-map .leaflet-control-attribution {
+  background: rgba(255, 253, 249, 0.72) !important;
+  backdrop-filter: blur(8px);
+  color: #7d6167 !important;
+  font-size: 10px !important;
+  border-top-left-radius: 12px;
+  padding: 2px 8px !important;
+}
+
+.velvet-leaflet-map .leaflet-control-attribution a {
+  color: #d4728a !important;
+}
+
+/* Custom Styled Popups */
+.velvet-leaflet-map .leaflet-popup-content-wrapper {
+  background: rgba(255, 255, 255, 0.96) !important;
+  backdrop-filter: blur(12px);
+  border: 1px solid #f2dce0;
+  border-radius: 20px !important;
+  box-shadow: 0 14px 36px rgba(212, 114, 138, 0.16) !important;
+  padding: 0 !important;
+  color: #3a2429 !important;
+}
+
+[data-theme='dark'] .velvet-leaflet-map .leaflet-popup-content-wrapper {
+  background: rgba(39, 26, 31, 0.96) !important;
+  border-color: #4a313b;
+  color: #fdf4f6 !important;
+}
+
+.velvet-leaflet-map .leaflet-popup-content {
+  margin: 0 !important;
+  min-width: 230px;
+}
+
+.velvet-leaflet-map .leaflet-popup-tip {
+  background: #ffffff !important;
+  border: 1px solid #f2dce0;
+  box-shadow: none !important;
+}
+
+[data-theme='dark'] .velvet-leaflet-map .leaflet-popup-tip {
+  background: #271a1f !important;
+  border-color: #4a313b;
+}
+
+.velvet-leaflet-map .leaflet-popup-close-button {
+  top: 10px !important;
+  right: 12px !important;
+  color: #7d6167 !important;
+  font-size: 18px !important;
+  width: 24px !important;
+  height: 24px !important;
+  border-radius: 999px;
+  transition: background-color 0.2s ease, color 0.2s ease;
+}
+
+.velvet-leaflet-map .leaflet-popup-close-button:hover {
+  color: #d4728a !important;
+  background: #f9e4e8;
+}
+
+/* Custom Pulsing Pink Markers */
+.velvet-pin-icon {
+  background: transparent !important;
+  border: none !important;
+}
+
+.velvet-pin-wrapper {
+  position: relative;
+  width: 36px;
+  height: 36px;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+}
+
+.velvet-pin-pulse {
+  position: absolute;
+  inset: 0;
+  border-radius: 999px;
+  background: rgba(212, 114, 138, 0.34);
+  animation: velvetPinPulse 2.4s cubic-bezier(0.22, 1, 0.36, 1) infinite;
+}
+
+.velvet-pin-wrapper.is-active .velvet-pin-pulse {
+  background: rgba(212, 114, 138, 0.5);
+  animation-duration: 1.7s;
+}
+
+.velvet-pin-core {
+  position: relative;
+  width: 18px;
+  height: 18px;
+  border-radius: 999px;
+  background: #d4728a;
+  border: 3px solid #ffffff;
+  box-shadow: 0 6px 16px rgba(212, 114, 138, 0.45);
+  transition: transform 0.25s ease, background-color 0.25s ease;
+}
+
+.velvet-pin-wrapper.is-active .velvet-pin-core {
+  transform: scale(1.22);
+  background: #bc5d75;
+}
+
+@keyframes velvetPinPulse {
+  0% {
+    transform: scale(0.55);
+    opacity: 0.9;
+  }
+  70% {
+    transform: scale(1.35);
+    opacity: 0;
+  }
+  100% {
+    transform: scale(1.35);
+    opacity: 0;
+  }
+}
+
 @media (prefers-reduced-motion: reduce) {
   html {
     scroll-behavior: auto;
+  }
+  .velvet-pin-pulse {
+    animation: none;
+    transform: scale(0.9);
+    opacity: 0.35;
   }
 }
